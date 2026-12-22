@@ -1,0 +1,389 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity and validation helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (request.auth.token.email == 'mdronymia164@gmail.com' || request.auth.token.email == 'mdsafwan12022023@gmail.com');
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isGuardianOfStudent(studentDocId) {
+      return isVerified()
+        && isValidId(studentDocId)
+        && exists(/databases/$(database)/documents/guardianLinks/$(request.auth.uid + '_' + studentDocId))
+        && get(/databases/$(database)/documents/guardianLinks/$(request.auth.uid + '_' + studentDocId)).data.status == 'active';
+    }
+
+    // Public institution header & branding (readable by app splash/login, writable only by Admin)
+    match /institutionPublic/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(docId)
+        && incoming().nameBn is string && incoming().nameBn.size() <= 200
+        && incoming().nameEn is string && incoming().nameEn.size() <= 200;
+      allow delete: if false;
+    }
+
+    // Central ERP settings (classes, subjects, fees, grading, theme)
+    match /settings/{docId} {
+      allow get: if isAdmin() || isVerified();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(docId);
+      allow delete: if false;
+    }
+
+    // Students collection
+    match /students/{studentId} {
+      allow get: if isValidId(studentId) && (isAdmin() || isGuardianOfStudent(studentId));
+      allow list: if isAdmin() || (isVerified() && request.auth.uid in resource.data.authorizedGuardianUids);
+      allow create, update: if isAdmin() && isValidId(studentId)
+        && incoming().id == studentId
+        && incoming().studentId is string && incoming().studentId.size() <= 60
+        && incoming().nameBn is string && incoming().nameBn.size() <= 150
+        && incoming().isDeleted is bool;
+      allow delete: if isAdmin() && isValidId(studentId);
+    }
+
+    // Sensitive KYC scans & encrypted biometric templates (Admin only)
+    match /studentDocs/{studentDocId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(studentDocId)
+        && incoming().studentDocId == studentDocId;
+      allow delete: if isAdmin() && isValidId(studentDocId);
+    }
+
+    // Fee Transactions (Admin full access; Guardian read linked + submit pending online payment)
+    match /feeTransactions/{txId} {
+      allow get: if isValidId(txId) && (
+        isAdmin()
+        || (isVerified() && (
+          existing().submittedByUid == request.auth.uid
+          || (existing().authorizedGuardianUids is list && request.auth.uid in existing().authorizedGuardianUids)
+        ))
+      );
+      allow list: if isAdmin() || (
+        isVerified() && (
+          resource.data.submittedByUid == request.auth.uid
+          || request.auth.uid in resource.data.authorizedGuardianUids
+        )
+      );
+      allow create: if isValidId(txId) && (
+        (isAdmin() && incoming().id == txId && incoming().paidAmount is number && incoming().isDeleted is bool)
+        || (
+          isVerified()
+          && incoming().id == txId
+          && incoming().submittedByUid == request.auth.uid
+          && incoming().status == 'pending'
+          && incoming().isDeleted == false
+          && incoming().paidAmount is number
+          && incoming().paidAmount > 0
+          && incoming().studentDocId is string
+          && isGuardianOfStudent(incoming().studentDocId)
+        )
+      );
+      allow update, delete: if isAdmin() && isValidId(txId);
+    }
+
+    // Institutional Income & Expense Ledger (Admin only)
+    match /financialEntries/{entryId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(entryId)
+        && incoming().id == entryId
+        && incoming().amount is number
+        && incoming().isDeleted is bool;
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    // Attendance records
+    match /attendance/{attId} {
+      allow get: if isValidId(attId) && (
+        isAdmin()
+        || (isVerified() && existing().authorizedGuardianUids is list && request.auth.uid in existing().authorizedGuardianUids)
+      );
+      allow list: if isAdmin() || (
+        isVerified() && request.auth.uid in resource.data.authorizedGuardianUids
+      );
+      allow create, update: if isAdmin() && isValidId(attId)
+        && incoming().id == attId
+        && incoming().isDeleted is bool;
+      allow delete: if isAdmin() && isValidId(attId);
+    }
+
+    // Examinations schedule
+    match /examinations/{examId} {
+      allow get: if isValidId(examId) && (isAdmin() || isVerified());
+      allow list: if isAdmin() || isVerified();
+      allow create, update, delete: if isAdmin() && isValidId(examId);
+    }
+
+    function isValidExamRoutine(data, routineId) {
+      return isValidId(routineId)
+        && data.keys().hasAll(['id', 'session', 'examNameBn', 'selectedClassIds', 'rows', 'isDeleted'])
+        && data.id == routineId
+        && data.session is string && data.session.size() >= 1 && data.session.size() <= 30
+        && data.examNameBn is string && data.examNameBn.size() >= 1 && data.examNameBn.size() <= 180
+        && data.selectedClassIds is list && data.selectedClassIds.size() <= 40
+        && data.rows is list && data.rows.size() <= 60
+        && data.isDeleted is bool;
+    }
+
+    // Class-wise examination routines & editable schedule studio
+    match /examRoutines/{routineId} {
+      allow get: if isValidId(routineId) && (isAdmin() || isVerified());
+      allow list: if isAdmin() || isVerified();
+      allow create: if isAdmin() && isValidExamRoutine(incoming(), routineId);
+      allow update: if isAdmin() && isValidExamRoutine(incoming(), routineId) && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidId(routineId);
+    }
+
+    // Examination Results
+    match /examResults/{resultId} {
+      allow get: if isValidId(resultId) && (
+        isAdmin()
+        || (isVerified() && existing().authorizedGuardianUids is list && request.auth.uid in existing().authorizedGuardianUids)
+      );
+      allow list: if isAdmin() || (
+        isVerified() && request.auth.uid in resource.data.authorizedGuardianUids
+      );
+      allow create, update: if isAdmin() && isValidId(resultId)
+        && incoming().id == resultId
+        && incoming().isDeleted is bool;
+      allow delete: if isAdmin() && isValidId(resultId);
+    }
+
+    // Notices
+    match /notices/{noticeId} {
+      allow get: if isValidId(noticeId) && (isAdmin() || isVerified());
+      allow list: if isAdmin() || isVerified();
+      allow create, update, delete: if isAdmin() && isValidId(noticeId);
+    }
+
+    // Guardian access approval requests
+    match /guardianRequests/{requestId} {
+      allow get: if isValidId(requestId) && (
+        isAdmin()
+        || (isVerified() && existing().requesterUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isVerified() && resource.data.requesterUid == request.auth.uid);
+      allow create: if isVerified() && isValidId(requestId)
+        && incoming().id == requestId
+        && incoming().requesterUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().guardianName is string && incoming().guardianName.size() <= 150
+        && incoming().studentId is string && incoming().studentId.size() <= 60;
+      allow update, delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // Approved guardian links
+    match /guardianLinks/{linkId} {
+      allow get: if isValidId(linkId) && (
+        isAdmin()
+        || (isVerified() && existing().guardianUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isVerified() && resource.data.guardianUid == request.auth.uid);
+      allow create, update, delete: if isAdmin() && isValidId(linkId);
+    }
+
+    // Admin trusted devices
+    match /adminDevices/{deviceId} {
+      allow get, create, update, delete: if isAdmin() && isValidId(deviceId);
+      allow list: if isAdmin();
+    }
+
+    // Audit Logs
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId);
+      allow update, delete: if false;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidOptionalStringList(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list
+        && data[key].size() <= maxItems
+        && (data[key].size() == 0 || data[key][0] is string)
+      );
+    }
+
+    function isValidCall(data) {
+      return data.keys().hasAll([
+          'id', 'callKind', 'callerRole', 'callerUid', 'calleeRole',
+          'studentDocId', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'callKind', 'callerRole', 'callerUid', 'callerName', 'calleeRole',
+          'studentDocId', 'studentId', 'studentNameBn', 'studentNameEn',
+          'authorizedGuardianUids', 'status', 'offerSdp', 'answerSdp',
+          'callerIce', 'calleeIce', 'voiceEventType', 'voiceScriptBn',
+          'voiceScriptEn', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.callKind in ['webrtc_audio', 'webrtc_video', 'auto_voice']
+        && data.callerRole in ['admin', 'guardian']
+        && data.calleeRole in ['admin', 'guardian']
+        && data.callerUid is string && data.callerUid.size() >= 1 && data.callerUid.size() <= 128
+        && isValidId(data.studentDocId)
+        && data.status in ['ringing', 'accepted', 'rejected', 'ended', 'missed']
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40
+        && isValidOptionalString(data, 'callerName', 150)
+        && isValidOptionalString(data, 'studentId', 60)
+        && isValidOptionalString(data, 'studentNameBn', 150)
+        && isValidOptionalString(data, 'studentNameEn', 150)
+        && isValidOptionalString(data, 'offerSdp', 25000)
+        && isValidOptionalString(data, 'answerSdp', 25000)
+        && isValidOptionalString(data, 'voiceEventType', 30)
+        && isValidOptionalString(data, 'voiceScriptBn', 3000)
+        && isValidOptionalString(data, 'voiceScriptEn', 3000)
+        && isValidOptionalStringList(data, 'authorizedGuardianUids', 10)
+        && isValidOptionalStringList(data, 'callerIce', 40)
+        && isValidOptionalStringList(data, 'calleeIce', 40);
+    }
+
+    // Two-way WebRTC audio/video calls & automated Bangla voice calls
+    match /calls/{callId} {
+      allow get: if isValidId(callId) && (
+        isAdmin()
+        || (isVerified() && (
+          existing().callerUid == request.auth.uid
+          || (existing().authorizedGuardianUids is list && request.auth.uid in existing().authorizedGuardianUids)
+        ))
+      );
+      allow list: if isAdmin() || (
+        isVerified() && (
+          resource.data.callerUid == request.auth.uid
+          || request.auth.uid in resource.data.authorizedGuardianUids
+        )
+      );
+      allow create: if isValidId(callId)
+        && isValidCall(incoming())
+        && incoming().id == callId
+        && incoming().callerUid == request.auth.uid
+        && (
+          (isAdmin() && incoming().callerRole == 'admin')
+          || (
+            isVerified()
+            && incoming().callerRole == 'guardian'
+            && incoming().callKind != 'auto_voice'
+            && incoming().status == 'ringing'
+            && isGuardianOfStudent(incoming().studentDocId)
+            && incoming().authorizedGuardianUids is list
+            && request.auth.uid in incoming().authorizedGuardianUids
+          )
+        );
+      allow update: if isValidId(callId)
+        && isValidCall(incoming())
+        && (
+          isAdmin()
+          || (
+            isVerified()
+            && existing().status in ['ringing', 'accepted']
+            && (
+              existing().callerUid == request.auth.uid
+              || (existing().authorizedGuardianUids is list && request.auth.uid in existing().authorizedGuardianUids)
+            )
+            && incoming().id == existing().id
+            && incoming().callerUid == existing().callerUid
+            && incoming().studentDocId == existing().studentDocId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'answerSdp', 'callerIce', 'calleeIce', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(callId);
+    }
+
+    // Scanned textbooks and extracted chapter table of contents (Admin only)
+    match /textbooks/{bookId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(bookId)
+        && incoming().id == bookId;
+      allow delete: if isAdmin() && isValidId(bookId);
+    }
+
+    // Question bank repository (Admin only)
+    match /questionBank/{qId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(qId)
+        && incoming().id == qId;
+      allow delete: if isAdmin() && isValidId(qId);
+    }
+
+    // Saved question papers (Admin manages; verified users can read published online exams)
+    match /questionPapers/{paperId} {
+      allow get: if isValidId(paperId) && (isAdmin() || (isVerified() && existing().publishedOnline == true));
+      allow list: if isAdmin() || (isVerified() && resource.data.publishedOnline == true);
+      allow create, update: if isAdmin() && isValidId(paperId)
+        && incoming().id == paperId;
+      allow delete: if isAdmin() && isValidId(paperId);
+    }
+
+    // OMR sheet definitions and answer keys (Admin only)
+    match /omrSheets/{omrId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(omrId)
+        && incoming().id == omrId;
+      allow delete: if isAdmin() && isValidId(omrId);
+    }
+
+    // Online exam attempts (Admin manages; guardian submits/reads own student attempts)
+    match /onlineExamAttempts/{attemptId} {
+      allow get: if isValidId(attemptId) && (
+        isAdmin()
+        || (isVerified() && existing().submittedByUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isVerified() && resource.data.submittedByUid == request.auth.uid);
+      allow create: if isValidId(attemptId)
+        && incoming().id == attemptId
+        && (
+          isAdmin()
+          || (
+            isVerified()
+            && incoming().submittedByUid == request.auth.uid
+            && incoming().studentDocId is string
+            && isGuardianOfStudent(incoming().studentDocId)
+          )
+        );
+      allow update, delete: if isAdmin() && isValidId(attemptId);
+    }
+
+    // Evaluated OMR & written answer sheets (Admin only)
+    match /sheetEvaluations/{evalId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(evalId)
+        && incoming().id == evalId;
+      allow delete: if isAdmin() && isValidId(evalId);
+    }
+
+    // Test connection document
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

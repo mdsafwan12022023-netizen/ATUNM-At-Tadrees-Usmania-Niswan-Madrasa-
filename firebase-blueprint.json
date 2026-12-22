@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "InstitutionPublic": {
+      "title": "InstitutionPublic",
+      "description": "Publicly readable institution branding and header configuration.",
+      "type": "object",
+      "properties": {
+        "nameBn": { "type": "string", "maxLength": 200 },
+        "nameEn": { "type": "string", "maxLength": 200 },
+        "addressBn": { "type": "string", "maxLength": 400 },
+        "addressEn": { "type": "string", "maxLength": 400 },
+        "estYear": { "type": "string", "maxLength": 32 },
+        "regNo": { "type": "string", "maxLength": 80 },
+        "eiin": { "type": "string", "maxLength": 40 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 200 },
+        "typeBn": { "type": "string", "maxLength": 150 },
+        "typeEn": { "type": "string", "maxLength": 150 },
+        "founderName": { "type": "string", "maxLength": 150 },
+        "muhtamimName": { "type": "string", "maxLength": 150 },
+        "logoDataUrl": { "type": "string", "maxLength": 300000 },
+        "setupCompleted": { "type": "boolean" }
+      },
+      "required": ["nameBn", "nameEn", "addressBn", "estYear"]
+    },
+    "ErpSettings": {
+      "title": "ErpSettings",
+      "description": "Central academic, fee, exam, attendance, localization, and theme configuration.",
+      "type": "object",
+      "properties": {
+        "classes": { "type": "array" },
+        "feeConfig": { "type": "object" },
+        "feeDeadlineRules": { "type": "array" },
+        "gradingScale": { "type": "array" },
+        "examTypes": { "type": "array" },
+        "sessions": { "type": "array" },
+        "attendanceConfig": { "type": "object" },
+        "language": { "type": "string", "enum": ["bn", "en"] },
+        "themeConfig": { "type": "object" }
+      },
+      "required": ["classes", "feeConfig", "gradingScale", "language"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Core student admission and profile record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "serialNo": { "type": "number" },
+        "rollNumber": { "type": "string", "maxLength": 30 },
+        "nameBn": { "type": "string", "maxLength": 150 },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "dob": { "type": "string", "maxLength": 30 },
+        "birthRegNo": { "type": "string", "maxLength": 60 },
+        "fatherNameBn": { "type": "string", "maxLength": 150 },
+        "fatherNameEn": { "type": "string", "maxLength": 150 },
+        "fatherPhone": { "type": "string", "maxLength": 30 },
+        "motherNameBn": { "type": "string", "maxLength": 150 },
+        "motherNameEn": { "type": "string", "maxLength": 150 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "classNameBn": { "type": "string", "maxLength": 100 },
+        "session": { "type": "string", "maxLength": 30 },
+        "residenceType": { "type": "string", "enum": ["residential", "non_residential"] },
+        "status": { "type": "string", "enum": ["active", "inactive", "graduated"] },
+        "admissionDate": { "type": "string", "maxLength": 30 },
+        "photoDataUrl": { "type": "string", "maxLength": 200000 },
+        "biometricEnrolled": { "type": "boolean" },
+        "qrToken": { "type": "string", "maxLength": 200 },
+        "authorizedGuardianUids": { "type": "array" },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "studentId", "nameBn", "nameEn", "classId", "status", "isDeleted"]
+    },
+    "StudentDocumentBundle": {
+      "title": "StudentDocumentBundle",
+      "description": "Scanned Birth Certificate and Parents NID images plus encrypted biometric template.",
+      "type": "object",
+      "properties": {
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "birthCertImage": { "type": "string", "maxLength": 350000 },
+        "fatherNidImage": { "type": "string", "maxLength": 350000 },
+        "motherNidImage": { "type": "string", "maxLength": 350000 },
+        "biometricTemplateEncrypted": { "type": "string", "maxLength": 50000 }
+      },
+      "required": ["studentDocId"]
+    },
+    "FeeTransaction": {
+      "title": "FeeTransaction",
+      "description": "Student fee collection or online guardian payment transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "receiptNo": { "type": "string", "maxLength": 60 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "studentNameBn": { "type": "string", "maxLength": 150 },
+        "classNameBn": { "type": "string", "maxLength": 100 },
+        "feeType": { "type": "string", "maxLength": 100 },
+        "paymentMonth": { "type": "string", "maxLength": 30 },
+        "paymentYear": { "type": "string", "maxLength": 10 },
+        "amount": { "type": "number" },
+        "discount": { "type": "number" },
+        "previousDue": { "type": "number" },
+        "totalPayable": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "remainingDue": { "type": "number" },
+        "paymentDate": { "type": "string", "maxLength": 30 },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["completed", "pending", "rejected", "refunded"] },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "authorizedGuardianUids": { "type": "array" },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "receiptNo", "studentDocId", "paidAmount", "status", "isDeleted"]
+    },
+    "FinancialEntry": {
+      "title": "FinancialEntry",
+      "description": "Institutional income and expense ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 30 },
+        "voucherNo": { "type": "string", "maxLength": 60 },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "type", "category", "amount", "date", "isDeleted"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "studentNameBn": { "type": "string", "maxLength": 150 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["present", "absent", "leave"] },
+        "method": { "type": "string", "enum": ["manual", "qr", "face"] },
+        "authorizedGuardianUids": { "type": "array" },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "date", "studentDocId", "status", "method", "isDeleted"]
+    },
+    "Examination": {
+      "title": "Examination",
+      "description": "Examination schedule and definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "nameBn": { "type": "string", "maxLength": 150 },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "session": { "type": "string", "maxLength": 30 },
+        "examDate": { "type": "string", "maxLength": 30 },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "nameBn", "session", "isDeleted"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student subject-wise marks, GPA, grade, and rank.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examNameBn": { "type": "string", "maxLength": 150 },
+        "session": { "type": "string", "maxLength": 30 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "subjects": { "type": "array" },
+        "totalFullMarks": { "type": "number" },
+        "totalObtainedMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "gpa": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 10 },
+        "resultStatus": { "type": "string", "enum": ["Pass", "Fail"] },
+        "authorizedGuardianUids": { "type": "array" },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "examId", "studentDocId", "totalObtainedMarks", "grade", "isDeleted"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Institutional notice and guardian messaging record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "messageType": { "type": "string", "maxLength": 80 },
+        "targetClassId": { "type": "string", "maxLength": 80 },
+        "targetStudentDocId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "title", "body", "createdAt", "isDeleted"]
+    },
+    "GuardianRequest": {
+      "title": "GuardianRequest",
+      "description": "Guardian access approval request linked to a student ID.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "requesterUid": { "type": "string", "maxLength": 128 },
+        "requesterEmail": { "type": "string", "maxLength": 150 },
+        "guardianName": { "type": "string", "maxLength": 150 },
+        "relation": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] }
+      },
+      "required": ["id", "requesterUid", "guardianName", "studentId", "status"]
+    },
+    "GuardianLink": {
+      "title": "GuardianLink",
+      "description": "Approved guardian-to-student authorization mapping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "guardianUid": { "type": "string", "maxLength": 128 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "revoked"] }
+      },
+      "required": ["id", "guardianUid", "studentDocId", "status"]
+    },
+    "AdminDevice": {
+      "title": "AdminDevice",
+      "description": "Trusted admin device and login session history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "deviceName": { "type": "string", "maxLength": 150 },
+        "platform": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["trusted", "revoked"] },
+        "lastLoginAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "deviceName", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable ERP audit trail entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 150 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "timestamp": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "action", "entityType", "timestamp"]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "Two-way WebRTC audio/video call signaling and automated personalized Bangla voice call record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "callKind": { "type": "string", "enum": ["webrtc_audio", "webrtc_video", "auto_voice"] },
+        "callerRole": { "type": "string", "enum": ["admin", "guardian"] },
+        "callerUid": { "type": "string", "maxLength": 128 },
+        "callerName": { "type": "string", "maxLength": 150 },
+        "calleeRole": { "type": "string", "enum": ["admin", "guardian"] },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 60 },
+        "studentNameBn": { "type": "string", "maxLength": 150 },
+        "studentNameEn": { "type": "string", "maxLength": 150 },
+        "authorizedGuardianUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "rejected", "ended", "missed"] },
+        "offerSdp": { "type": "string", "maxLength": 25000 },
+        "answerSdp": { "type": "string", "maxLength": 25000 },
+        "callerIce": { "type": "array" },
+        "calleeIce": { "type": "array" },
+        "voiceEventType": { "type": "string", "maxLength": 30 },
+        "voiceScriptBn": { "type": "string", "maxLength": 3000 },
+        "voiceScriptEn": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "callKind", "callerRole", "callerUid", "calleeRole", "studentDocId", "status", "createdAt", "updatedAt"]
+    },
+    "TextbookSource": {
+      "title": "TextbookSource",
+      "description": "Scanned textbook metadata and extracted Table of Contents chapters.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "titleBn": { "type": "string", "maxLength": 200 },
+        "session": { "type": "string", "maxLength": 30 },
+        "chapters": { "type": "array" }
+      },
+      "required": ["id", "classId", "subjectId", "titleBn", "chapters"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Structured textbook question with answer and chapter mapping.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "boardId": { "type": "string", "maxLength": 40 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "session": { "type": "string", "maxLength": 30 },
+        "type": { "type": "string", "maxLength": 40 },
+        "prompt": { "type": "string", "maxLength": 5000 },
+        "answerText": { "type": "string", "maxLength": 8000 },
+        "defaultMarks": { "type": "number" }
+      },
+      "required": ["id", "classId", "subjectId", "type", "prompt", "answerText"]
+    },
+    "SavedQuestionPaper": {
+      "title": "SavedQuestionPaper",
+      "description": "Saved session question paper with items, layout controls, and online exam publishing flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "session": { "type": "string", "maxLength": 30 },
+        "examNameBn": { "type": "string", "maxLength": 150 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "totalMarks": { "type": "number" },
+        "items": { "type": "array" },
+        "publishedOnline": { "type": "boolean" }
+      },
+      "required": ["id", "session", "examNameBn", "classId", "subjectId", "items"]
+    },
+    "OmrSheetConfig": {
+      "title": "OmrSheetConfig",
+      "description": "OMR sheet configuration, answer key, scoring rules, and color theme.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "session": { "type": "string", "maxLength": 30 },
+        "examName": { "type": "string", "maxLength": 150 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "questionCount": { "type": "number" },
+        "optionsCount": { "type": "number" },
+        "rollDigits": { "type": "number" },
+        "marksPerCorrect": { "type": "number" },
+        "negativeMarks": { "type": "number" }
+      },
+      "required": ["id", "session", "examName", "questionCount", "optionsCount"]
+    },
+    "OnlineExamAttempt": {
+      "title": "OnlineExamAttempt",
+      "description": "Student online exam submission and auto-scored results.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "paperId": { "type": "string", "maxLength": 128 },
+        "studentDocId": { "type": "string", "maxLength": 128 },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "totalScore": { "type": "number" },
+        "totalFullMarks": { "type": "number" }
+      },
+      "required": ["id", "paperId", "studentDocId", "submittedByUid", "totalScore"]
+    },
+    "SheetEvaluationRecord": {
+      "title": "SheetEvaluationRecord",
+      "description": "Automated OMR or CQ answer sheet evaluation result.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["omr", "written_mcq_cq"] },
+        "session": { "type": "string", "maxLength": 30 },
+        "classId": { "type": "string", "maxLength": 80 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "extractedRoll": { "type": "string", "maxLength": 30 },
+        "obtainedMarks": { "type": "number" },
+        "fullMarks": { "type": "number" }
+      },
+      "required": ["id", "mode", "session", "classId", "subjectId", "obtainedMarks"]
+    },
+    "ExamRoutine": {
+      "title": "ExamRoutine",
+      "description": "Multi-class institutional examination schedule routine with customizable visual document styling.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "session": { "type": "string", "maxLength": 30 },
+        "examTypeId": { "type": "string", "maxLength": 60 },
+        "examNameBn": { "type": "string", "maxLength": 180 },
+        "examNameEn": { "type": "string", "maxLength": 180 },
+        "shiftLabelBn": { "type": "string", "maxLength": 120 },
+        "shiftLabelEn": { "type": "string", "maxLength": 120 },
+        "selectedClassIds": { "type": "array" },
+        "rows": { "type": "array" },
+        "instructionsBn": { "type": "array" },
+        "designConfig": { "type": "object" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "session", "examNameBn", "selectedClassIds", "rows", "isDeleted"]
+    }
+  },
+  "firestore": {
+    "/institutionPublic/{docId}": {
+      "schema": { "$ref": "#/entities/InstitutionPublic" },
+      "description": "Public institution header and logo"
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/ErpSettings" },
+      "description": "Central ERP configuration"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student records"
+    },
+    "/studentDocs/{studentDocId}": {
+      "schema": { "$ref": "#/entities/StudentDocumentBundle" },
+      "description": "Scanned KYC images and encrypted biometric templates"
+    },
+    "/feeTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/FeeTransaction" },
+      "description": "Fee payments and online guardian payment submissions"
+    },
+    "/financialEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/FinancialEntry" },
+      "description": "Institutional income and expense ledger"
+    },
+    "/attendance/{attId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily student attendance"
+    },
+    "/examinations/{examId}": {
+      "schema": { "$ref": "#/entities/Examination" },
+      "description": "Exam schedules"
+    },
+    "/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Subject-wise marks and grades"
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Notices and guardian communications"
+    },
+    "/guardianRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/GuardianRequest" },
+      "description": "Guardian access requests"
+    },
+    "/guardianLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/GuardianLink" },
+      "description": "Approved guardian links"
+    },
+    "/adminDevices/{deviceId}": {
+      "schema": { "$ref": "#/entities/AdminDevice" },
+      "description": "Admin device sessions"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit trail"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallRecord" },
+      "description": "Live two-way WebRTC audio/video calls and automated voice calls"
+    },
+    "/textbooks/{bookId}": {
+      "schema": { "$ref": "#/entities/TextbookSource" },
+      "description": "Scanned textbook table of contents and chapters"
+    },
+    "/questionBank/{qId}": {
+      "schema": { "$ref": "#/entities/QuestionBankItem" },
+      "description": "Question bank items organized by class, subject, chapter, and type"
+    },
+    "/questionPapers/{paperId}": {
+      "schema": { "$ref": "#/entities/SavedQuestionPaper" },
+      "description": "Saved session question papers and online exam configurations"
+    },
+    "/omrSheets/{omrId}": {
+      "schema": { "$ref": "#/entities/OmrSheetConfig" },
+      "description": "OMR sheet setups and answer keys"
+    },
+    "/onlineExamAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/OnlineExamAttempt" },
+      "description": "Online exam student submissions"
+    },
+    "/sheetEvaluations/{evalId}": {
+      "schema": { "$ref": "#/entities/SheetEvaluationRecord" },
+      "description": "Scanned OMR and CQ answer sheet evaluation records"
+    },
+    "/examRoutines/{routineId}": {
+      "schema": { "$ref": "#/entities/ExamRoutine" },
+      "description": "Class-wise examination routines and editable schedule designs"
+    }
+  }
+}

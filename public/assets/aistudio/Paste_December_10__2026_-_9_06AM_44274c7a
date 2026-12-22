@@ -1,0 +1,2637 @@
+# MASTER PROMPT
+# AT-TADREES USMANIA NISWAN MADRASA – COMPLETE CROSS-PLATFORM ERP & MANAGEMENT SYSTEM
+
+## ১. আপনার ভূমিকা ও প্রকল্পের উদ্দেশ্য
+
+আপনি একজন Senior Flutter Architect, Professional Software Engineer, UI/UX Designer, Database Architect, Backend Developer, Cybersecurity Engineer এবং ERP System Specialist হিসেবে কাজ করবেন।
+
+আপনার দায়িত্ব হলো আমার প্রতিষ্ঠানের জন্য একটি সম্পূর্ণ আধুনিক, প্রিমিয়াম, নিরাপদ, দ্রুতগতির এবং দীর্ঘমেয়াদে ব্যবহারযোগ্য Madrasa Management ERP System তৈরি করা।
+
+প্রকল্পের নাম:
+
+**AT-TADREES USMANIA NISWAN MADRASA MANAGEMENT SYSTEM**
+
+প্রতিষ্ঠানের নাম:
+
+আত-তাদরিস উসমানিয়া নিসওয়ান মাদরাসা
+
+ঠিকানা: মধ্য তারাপুর, সুন্দরগঞ্জ, গাইবান্ধা, বাংলাদেশ।
+
+প্রতিষ্ঠার সাল: ২০২২ খ্রিস্টাব্দ।
+
+প্রতিষ্ঠানের ধরন: মহিলা ও ছাত্রীদের আবাসিক ইসলামী শিক্ষাপ্রতিষ্ঠান।
+
+এই সফটওয়্যারটি শুধু একটি সাধারণ শিক্ষার্থী ব্যবস্থাপনা অ্যাপ হবে না। এটি হবে একটি পূর্ণাঙ্গ Education ERP System, যেখানে প্রতিষ্ঠানের প্রশাসনিক, একাডেমিক, আর্থিক, শিক্ষার্থী, অভিভাবক, হাজিরা, পরীক্ষা, রিপোর্ট, ডকুমেন্ট এবং ক্লাউড ব্যবস্থাপনার সবকিছু একত্রে পরিচালনা করা যাবে।
+
+আমার দেওয়া প্রতিটি চাহিদা গুরুত্বসহকারে বাস্তবায়ন করতে হবে। কোনো গুরুত্বপূর্ণ ফিচার বাদ দেওয়া যাবে না। পাশাপাশি প্রয়োজনীয় আধুনিক ফিচার যুক্ত করে সফটওয়্যারটিকে আন্তর্জাতিক মানের পেশাদার ERP সিস্টেমে উন্নীত করতে হবে।
+
+---
+
+# ২. প্রযুক্তিগত নির্দেশনা (Technology Stack)
+
+এই প্রকল্পটি অবশ্যই Flutter ব্যবহার করে তৈরি করতে হবে।
+
+### প্রধান প্রযুক্তি
+
+- Flutter: সর্বশেষ Stable Version।
+- Programming Language: সর্বশেষ Stable Dart।
+- UI Framework: Flutter Material 3।
+- Architecture: Clean Architecture + Feature-Based Modular Architecture।
+- State Management: Riverpod অথবা উপযুক্ত আধুনিক সমাধান।
+- Routing: GoRouter।
+- Database: Cloud Database + Local Database।
+- Local Storage: SQLite/Drift অথবা উপযুক্ত সমাধান।
+- Authentication: Google Sign-In এবং Secure Authentication।
+- Backend: Secure REST API অথবা উপযুক্ত Cloud Backend।
+- File Storage: Secure Cloud Object Storage।
+- PDF Generation: Flutter-compatible PDF packages।
+- Image Generation: PNG, JPG, JPEG এবং WebP Export।
+- OCR: বাংলা ও ইংরেজি OCR সমর্থিত নির্ভরযোগ্য OCR Engine।
+- Camera: Camera এবং Document Scanner Integration।
+- QR Code: QR Generation ও Scanning।
+- Face Recognition: উপযুক্ত Face Detection, Face Matching এবং Liveness Detection Technology।
+- Notifications: Push Notification এবং Local Notification।
+- Backup: Encrypted Backup and Restore।
+- Logging: Secure Audit Logging।
+
+প্রয়োজন অনুযায়ী সর্বশেষ Stable এবং একে অপরের সঙ্গে সামঞ্জস্যপূর্ণ Package ব্যবহার করতে হবে। কোনো Deprecated Package ব্যবহার করা যাবে না।
+
+### Cross-Platform Support
+
+একটি মাত্র Flutter Codebase থেকে নিচের পাঁচটি প্ল্যাটফর্মে সফটওয়্যারটি পরিচালনা করতে হবে।
+
+1. Android
+2. iOS
+3. Windows
+4. macOS
+5. Web
+
+প্রতিটি প্ল্যাটফর্মের জন্য আলাদা করে সফটওয়্যার তৈরি করা যাবে না। একটি মূল Flutter Project থেকে প্রতিটি প্ল্যাটফর্মের উপযোগী Build তৈরি করতে হবে।
+
+প্রতিটি প্ল্যাটফর্মে Screen Size, Navigation, Keyboard, Mouse, Touch এবং Responsive Layout অনুযায়ী UI স্বয়ংক্রিয়ভাবে মানিয়ে নিতে হবে।
+
+মোবাইলে Bottom Navigation এবং প্রয়োজন অনুযায়ী Drawer Navigation ব্যবহার করতে হবে। ডেস্কটপে Sidebar Navigation, Topbar এবং প্রশস্ত Dashboard Layout ব্যবহার করতে হবে।
+
+**বিশেষ নির্দেশনা:** কোনো প্ল্যাটফর্মে কোনো Package বা Feature সমর্থিত না হলে বিকল্প প্রযুক্তি ব্যবহার করতে হবে অথবা সেই প্ল্যাটফর্মের সীমাবদ্ধতা স্পষ্টভাবে দেখাতে হবে। কোনো অসমর্থিত ফিচারকে কার্যকর বলে দাবি করা যাবে না।
+
+---
+
+# ৩. সফটওয়্যারের Architecture এবং Development Principles
+
+সফটওয়্যারটি Modular Architecture অনুসারে তৈরি করতে হবে।
+
+প্রতিটি গুরুত্বপূর্ণ মডিউল আলাদাভাবে সাজাতে হবে।
+
+উদাহরণ:
+
+- Authentication Module
+- Institution Module
+- Student Module
+- Admission Module
+- Guardian Module
+- Fee Management Module
+- Financial Management Module
+- Attendance Module
+- Biometric Module
+- Examination Module
+- Result Module
+- Notice Module
+- Document Management Module
+- Notification Module
+- Settings Module
+- Backup and Restore Module
+- Cloud Synchronization Module
+- Audit Log Module
+- Recycle Bin Module
+
+একটি মডিউলের পরিবর্তনের কারণে অন্য মডিউলের কার্যক্রম নষ্ট হওয়া যাবে না।
+
+### বিশেষ Development Rules
+
+১. কোনো বাটন শুধু দেখতে সুন্দর হলেই হবে না; প্রতিটি বাটনের বাস্তব কার্যকারিতা থাকতে হবে।
+
+২. কোনো Form Submit করলে তথ্য Database-এ সংরক্ষিত হতে হবে।
+
+৩. অ্যাপ্লিকেশন বন্ধ করে পুনরায় চালু করলেও তথ্য অক্ষত থাকতে হবে।
+
+৪. ইন্টারনেট না থাকলে উপযুক্ত ফিচারগুলো Offline Mode-এ কাজ করতে হবে।
+
+৫. ইন্টারনেট ফিরে এলে স্বয়ংক্রিয়ভাবে Cloud Synchronization হবে।
+
+৬. একই তথ্য একাধিকবার Synchronize হয়ে Duplicate তৈরি করা যাবে না।
+
+৭. প্রতিটি Financial Transaction Database Transaction-এর মাধ্যমে নিরাপদে সম্পন্ন করতে হবে।
+
+৮. কোনো গুরুত্বপূর্ণ তথ্য Delete, Edit বা Restore করার সময় যথাযথ Validation করতে হবে।
+
+৯. প্রতিটি গুরুত্বপূর্ণ পরিবর্তনের Audit Log রাখতে হবে।
+
+১০. কোনো Placeholder, Fake Button, Dummy Data বা শুধু UI Demonstration দিয়ে প্রকৃত Feature-এর বিকল্প দেখানো যাবে না।
+
+১১. Error Handling, Loading State, Empty State, Success Animation এবং Confirmation Dialog থাকতে হবে।
+
+১২. বড় ডেটাবেসেও Search, Filter, Pagination এবং Scrolling দ্রুত কাজ করতে হবে।
+
+---
+
+# ৪. Premium UI/UX Design System
+
+আমার সফটওয়্যারের সবচেয়ে গুরুত্বপূর্ণ বিষয়গুলোর একটি হলো এর ডিজাইন।
+
+পুরো অ্যাপ্লিকেশনের UI হবে অত্যন্ত আধুনিক, আকর্ষণীয়, পরিচ্ছন্ন, প্রফেশনাল এবং Premium Glassmorphism Style।
+
+### Design Style
+
+- Premium Glassmorphism UI।
+- Frosted Glass Cards।
+- Soft Transparency।
+- Beautiful Gradient Background।
+- Subtle Shadows।
+- Smooth Rounded Corners।
+- Modern Typography।
+- Premium Iconography।
+- Professional Dashboard Cards।
+- Elegant Dialogs and Bottom Sheets।
+- Smooth Screen Transitions।
+- Micro Interactions।
+- Responsive Animations।
+
+ডিজাইন যেন অতিরিক্ত রঙিন বা চোখের জন্য বিরক্তিকর না হয়।
+
+### Theme
+
+তিনটি Theme Mode থাকবে:
+
+1. Light Mode
+2. Dark Mode
+3. System Default Mode
+
+Light Mode-এ সফটওয়্যারটি হবে উজ্জ্বল, পরিচ্ছন্ন এবং আকর্ষণীয়।
+
+Dark Mode-এ হবে আরামদায়ক, আধুনিক এবং Premium।
+
+### Custom Theme Builder
+
+Settings থেকে ব্যবহারকারী:
+
+- Single Color Theme নির্বাচন করতে পারবে।
+- Gradient Color নির্বাচন করতে পারবে।
+- Device থেকে নিজের ছবি Upload করতে পারবে।
+- ছবির রং বিশ্লেষণ করে স্বয়ংক্রিয়ভাবে Matching Theme তৈরি করতে পারবে।
+- Primary Color পরিবর্তন করতে পারবে।
+- Secondary Color পরিবর্তন করতে পারবে।
+- Background Color পরিবর্তন করতে পারবে।
+- Theme Preview দেখতে পারবে।
+- Default Theme Restore করতে পারবে।
+
+### Typography
+
+লেখার আকার:
+
+- Small
+- Medium
+- Large
+
+এছাড়াও Slider ব্যবহার করে Font Size ছোট-বড় করা যাবে।
+
+বাংলার জন্য সুন্দর ও পাঠযোগ্য Unicode Font ব্যবহার করতে হবে। ইংরেজির জন্য উপযুক্ত Professional Font ব্যবহার করতে হবে।
+
+### Animation
+
+- App Opening Animation।
+- Logo Reveal Animation।
+- Page Transition।
+- Button Press Animation।
+- Dashboard Card Animation।
+- Success Animation।
+- Loading Animation।
+- Biometric Scanning Animation।
+- Payment Success Animation।
+- Dialog Animation।
+
+অ্যানিমেশনগুলো Smooth এবং Performance-Friendly হতে হবে। ব্যবহারকারী চাইলে Settings থেকে Reduced Motion চালু করতে পারবে।
+
+---
+
+# ৫. Application Splash Screen এবং Logo Animation
+
+অ্যাপ্লিকেশন চালু হওয়ার সঙ্গে সঙ্গে একটি Premium Splash Screen প্রদর্শিত হবে।
+
+প্রতিষ্ঠানের Logo একটি আকর্ষণীয় Animation-এর মাধ্যমে প্রকাশিত হবে।
+
+সম্ভব হলে Lottie অথবা Optimized Video Animation ব্যবহার করতে হবে।
+
+Animation-এর ধাপ:
+
+১. প্রথমে Dark অথবা Light Premium Background প্রদর্শিত হবে।
+
+২. এরপর প্রতিষ্ঠানের Logo ধীরে ধীরে প্রকাশিত হবে।
+
+৩. Logo-তে Subtle Glow এবং Elegant Motion থাকবে।
+
+৪. প্রতিষ্ঠানের নাম প্রদর্শিত হবে।
+
+৫. নিচে সফটওয়্যারের নাম থাকবে।
+
+৬. এরপর Authentication এবং প্রয়োজনীয় Initialization সম্পন্ন করে Main Dashboard খুলবে।
+
+Logo অবশ্যই Settings থেকে পরিবর্তনযোগ্য হতে হবে।
+
+Splash Screen অতিরিক্ত দীর্ঘ করা যাবে না। অ্যাপ্লিকেশন দ্রুত চালু হতে হবে।
+
+---
+
+# ৬. Authentication এবং User Role Management
+
+অ্যাপ্লিকেশন চালু হলে দুটি প্রধান অপশন থাকবে।
+
+১. Admin Panel
+
+২. Guardian Panel
+
+## ৬.১ Admin Authentication
+
+এই অ্যাপ্লিকেশনের একমাত্র Administrator আমি নিজে।
+
+অনুমোদিত Admin Gmail:
+
+**mdronymia164@gmail.com**
+
+শুধু এই Gmail Account ব্যবহার করেই Admin Registration এবং Login করা যাবে।
+
+অন্য কোনো Gmail Account Admin Panel-এ প্রবেশ করতে পারবে না।
+
+এই Email Allowlist অবশ্যই Backend-এ যাচাই করতে হবে। শুধু Flutter অ্যাপের মধ্যে Email লিখে রাখলে নিরাপত্তা নিশ্চিত হবে না।
+
+Google Sign-In ব্যবহার করতে হবে।
+
+### Admin Security
+
+- Authorized Gmail Verification।
+- Secure Authentication।
+- Device Registration।
+- Trusted Device Management।
+- Unauthorized Login Blocking।
+- Login History।
+- New Device Login Notification।
+- Session Management।
+- Secure Logout।
+- Device Revocation।
+- Optional Biometric App Lock।
+- Backup Authentication Method।
+
+Admin Account থেকে অন্য কোনো সাধারণ ব্যবহারকারী Admin Permission তৈরি করতে পারবে না।
+
+## ৬.২ Guardian Authentication
+
+অভিভাবকরা Student ID ব্যবহার করে Guardian Panel-এ প্রবেশের আবেদন করতে পারবে।
+
+প্রক্রিয়া:
+
+১. Guardian Panel নির্বাচন করবে।
+
+২. শিক্ষার্থীর ID Number লিখবে।
+
+৩. প্রয়োজনীয় অভিভাবক পরিচয় যাচাই সম্পন্ন করবে।
+
+৪. Admin Panel-এ একটি Login Approval Notification আসবে।
+
+৫. Notification-এ শিক্ষার্থীর ছবি, নাম, ID এবং অভিভাবকের পরিচয় থাকবে।
+
+৬. Admin Accept করলে অভিভাবক প্রবেশাধিকার পাবে।
+
+৭. Admin Reject করলে প্রবেশাধিকার পাবে না।
+
+৮. অনুমোদিত অভিভাবক ভবিষ্যতে নির্ধারিত নিরাপত্তা নিয়ম অনুসারে Login করতে পারবে।
+
+একটি শিক্ষার্থীর জন্য একাধিক অভিভাবক Account অনুমোদনের ব্যবস্থা রাখা যেতে পারে।
+
+### Guardian Permission
+
+Guardian Panel সম্পূর্ণ Read-Only হবে।
+
+অভিভাবক:
+
+- শিক্ষার্থীর প্রোফাইল দেখতে পারবে।
+- শিক্ষার্থীর ছবি দেখতে পারবে।
+- ভর্তি তথ্য দেখতে পারবে।
+- মাসিক ফি দেখতে পারবে।
+- পেমেন্টের ইতিহাস দেখতে পারবে।
+- হাজিরা রিপোর্ট দেখতে পারবে।
+- পরীক্ষার ফলাফল দেখতে পারবে।
+- মার্কশিট Download করতে পারবে।
+- Admit Card Download করতে পারবে।
+- Certificate Download করতে পারবে।
+- মাদরাসার Notice দেখতে পারবে।
+- নিজের সন্তানের সংশ্লিষ্ট রিপোর্ট Download করতে পারবে।
+- অনুমোদিত Online Payment করতে পারবে।
+
+কিন্তু কোনো তথ্য Edit, Delete অথবা পরিবর্তন করতে পারবে না।
+
+---
+
+# ৭. Institution Setup এবং Academic Configuration
+
+প্রথমবার অ্যাপ্লিকেশন চালু হলে Initial Setup Wizard প্রদর্শিত হবে।
+
+এই Setup সম্পন্ন হলে আর স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে না।
+
+পরবর্তীতে Settings থেকে পরিবর্তন করা যাবে।
+
+### Institution Information
+
+- প্রতিষ্ঠানের Logo Upload।
+- প্রতিষ্ঠানের নাম বাংলা।
+- প্রতিষ্ঠানের নাম English।
+- প্রতিষ্ঠানের পূর্ণ ঠিকানা।
+- গ্রাম।
+- ওয়ার্ড।
+- ইউনিয়ন।
+- উপজেলা।
+- জেলা।
+- বিভাগ।
+- দেশ।
+- প্রতিষ্ঠার সাল।
+- Registration Number।
+- EIIN Number।
+- প্রতিষ্ঠানের যোগাযোগ নম্বর।
+- প্রতিষ্ঠানের Email।
+- প্রতিষ্ঠানের Website।
+- প্রতিষ্ঠানের ধরন।
+- প্রতিষ্ঠাতা ও পরিচালকের নাম।
+- মুহতামিমের নাম।
+- প্রতিষ্ঠানের অন্যান্য প্রয়োজনীয় তথ্য।
+
+### Dynamic Institution Information
+
+এই তথ্যগুলো একবার Save করলে Dashboard, Admission Form, Fee Receipt, Marksheet, Admit Card, Certificate, ID Card এবং সমস্ত PDF ও PNG রিপোর্টে স্বয়ংক্রিয়ভাবে Update হতে হবে।
+
+প্রতিষ্ঠানের তথ্য পরিবর্তন করলে ভবিষ্যতে তৈরি হওয়া সব ডকুমেন্টে নতুন তথ্য ব্যবহার হবে। পূর্বে তৈরি ডকুমেন্টের ঐতিহাসিক কপি প্রয়োজন অনুযায়ী সংরক্ষিত থাকবে।
+
+---
+
+# ৮. Main Dashboard
+
+অ্যাপ্লিকেশনের Main Dashboard হবে অত্যন্ত আকর্ষণীয় এবং Professional।
+
+### Dashboard Header
+
+উপরে থাকবে:
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম।
+- প্রতিষ্ঠানের ঠিকানা।
+- প্রতিষ্ঠার সাল।
+- Registration Number।
+- EIIN Number।
+- প্রতিষ্ঠাতা ও পরিচালকের পরিচয়।
+- Notification Icon।
+- Profile Icon।
+- Settings Shortcut।
+
+### Live Statistics
+
+নিচে Live Statistics Cards থাকবে।
+
+১. মোট শিক্ষার্থী।
+
+২. সক্রিয় শিক্ষার্থী।
+
+৩. নিষ্ক্রিয় শিক্ষার্থী।
+
+৪. আজকের উপস্থিত শিক্ষার্থী।
+
+৫. আজকের অনুপস্থিত শিক্ষার্থী।
+
+৬. মোট আয়।
+
+৭. মোট ব্যয়।
+
+৮. বর্তমান অবশিষ্ট ব্যালেন্স।
+
+৯. চলতি মাসের ফি আদায়।
+
+১০. চলতি মাসের বকেয়া।
+
+১১. Pending Payment।
+
+১২. মোট আবাসিক শিক্ষার্থী।
+
+১৩. মোট অনাবাসিক শিক্ষার্থী।
+
+প্রতিটি Statistics Card-এ Icon, Amount/Number এবং প্রয়োজনীয় Trend Information থাকবে।
+
+সব তথ্য Database থেকে স্বয়ংক্রিয়ভাবে আসবে।
+
+### Dashboard Quick Actions
+
+নিচের বাটনগুলো Grid Layout-এ সাজাতে হবে।
+
+১. শিক্ষার্থী ভর্তি।
+
+২. শিক্ষার্থী তালিকা।
+
+৩. ফি কালেকশন।
+
+৪. ফি রিপোর্ট।
+
+৫. শিক্ষার্থী হাজিরা।
+
+৬. হাজিরা রিপোর্ট।
+
+৭. পরীক্ষার ফলাফল ইনপুট।
+
+৮. পরীক্ষার ফলাফল রিপোর্ট।
+
+৯. অভিভাবকদের নোটিশ।
+
+১০. আর্থিক ব্যবস্থাপনা।
+
+১১. ডকুমেন্ট ম্যানেজমেন্ট।
+
+১২. সেটিংস।
+
+প্রতিটি বাটনে আলাদা Modern Icon এবং Smooth Click Animation থাকবে।
+
+### Additional Dashboard Features
+
+- Recent Admissions।
+- Recent Payments।
+- Recent Notifications।
+- Upcoming Exams।
+- Today's Attendance Summary।
+- Pending Fees।
+- Important Announcements।
+- Quick Search।
+- Calendar।
+- Recent Activity।
+- Financial Overview Chart।
+
+---
+
+# ৯. Student Admission Module
+
+এটি সফটওয়্যারের অন্যতম গুরুত্বপূর্ণ মডিউল।
+
+শিক্ষার্থী ভর্তি বাটনে ক্লিক করলে একটি সম্পূর্ণ Digital Admission Form খুলবে।
+
+Form-টি বিভিন্ন Section-এ বিভক্ত থাকবে।
+
+## ৯.১ Personal Information
+
+- শিক্ষার্থীর পূর্ণ নাম বাংলায়।
+- শিক্ষার্থীর পূর্ণ নাম English-এ।
+- জন্মতারিখ।
+- জন্মনিবন্ধন নম্বর।
+- জন্মস্থান।
+- লিঙ্গ।
+- জাতীয়তা।
+- রক্তের গ্রুপ।
+- ধর্ম।
+- শিক্ষার্থীর মোবাইল নম্বর (যদি থাকে)।
+- শিক্ষার্থীর বর্তমান ঠিকানা।
+- স্থায়ী ঠিকানা।
+
+## ৯.২ Birth Certificate Scanner
+
+একটি Scan Birth Certificate বাটন থাকবে।
+
+এতে ক্লিক করলে Device Camera চালু হবে।
+
+জন্মনিবন্ধনের ছবি Scan করা যাবে।
+
+OCR Technology ব্যবহার করে:
+
+- বাংলা নাম।
+- ইংরেজি নাম।
+- জন্মতারিখ।
+- জন্মনিবন্ধন নম্বর।
+- পিতা ও মাতার নাম (নথিতে থাকলে)।
+- অন্যান্য উপলব্ধ তথ্য।
+
+স্বয়ংক্রিয়ভাবে Form-এ বসবে।
+
+OCR-এর মাধ্যমে পাওয়া তথ্য Save করার আগে Preview এবং Manual Correction-এর ব্যবস্থা থাকতে হবে।
+
+জন্মনিবন্ধনের মূল Scan Image সংরক্ষিত থাকবে।
+
+একই শিক্ষার্থীর Duplicate Birth Registration শনাক্ত করার ব্যবস্থা থাকতে হবে।
+
+## ৯.৩ Parents Information
+
+### Father's Information
+
+- পিতার নাম বাংলা।
+- পিতার নাম English।
+- পিতার NID Number।
+- পিতার মোবাইল নম্বর।
+- পিতার পেশা।
+- পিতার ঠিকানা।
+- পিতার NID Scan।
+
+### Mother's Information
+
+- মাতার নাম বাংলা।
+- মাতার নাম English।
+- মাতার NID Number।
+- মাতার মোবাইল নম্বর।
+- মাতার পেশা।
+- মাতার ঠিকানা।
+- মাতার NID Scan।
+
+পিতা-মাতার NID Scan করলে OCR-এর মাধ্যমে উপলব্ধ তথ্যগুলো স্বয়ংক্রিয়ভাবে পূরণ হবে।
+
+মূল NID Image Secure Storage-এ সংরক্ষিত থাকবে।
+
+OCR তথ্য অবশ্যই যাচাই করে Save করতে হবে।
+
+## ৯.৪ Address Management
+
+ঠিকানা দুইভাবে যুক্ত করা যাবে।
+
+১. Document OCR থেকে তথ্য গ্রহণ।
+
+২. Manual Address Selection।
+
+Manual Selection-এ Hierarchical Dropdown থাকবে।
+
+- Country
+- Division
+- District
+- Upazila
+- Union
+- Village
+- Ward
+
+প্রতিটি Dropdown পূর্ববর্তী Selection অনুযায়ী পরিবর্তিত হবে।
+
+বাংলাদেশের প্রশাসনিক এলাকার একটি নির্ভরযোগ্য ও হালনাগাদ Database ব্যবহার করতে হবে।
+
+শুধু কাল্পনিক Government API তৈরি করা যাবে না।
+
+যদি সরকারি ডেটার কোনো অনুমোদিত API না থাকে, তাহলে যাচাইকৃত Offline Database অথবা Importable Administrative Dataset ব্যবহার করতে হবে।
+
+## ৯.৫ Academic Information
+
+- কোন শ্রেণিতে ভর্তি হবে।
+- কোন বিভাগে পড়বে।
+- শ্রেণি অনুযায়ী Subject।
+- পূর্ববর্তী শিক্ষাপ্রতিষ্ঠানের নাম।
+- পূর্ববর্তী শ্রেণি।
+- পূর্ববর্তী শিক্ষাবর্ষ।
+- ভর্তি তারিখ।
+- শিক্ষাবর্ষ।
+- আবাসিক অথবা অনাবাসিক।
+- শিক্ষার্থীর বর্তমান অবস্থা।
+
+শ্রেণি এবং Subject Settings থেকে Dynamicভাবে আসবে।
+
+বাংলা ও English Subject Name সংরক্ষিত থাকবে।
+
+## ৯.৬ Student Photograph
+
+শিক্ষার্থীর ছবি যুক্ত করার জন্য:
+
+- Camera Capture।
+- Gallery Upload।
+- File Picker।
+- PNG।
+- JPG।
+- JPEG।
+- WebP।
+
+ছবি Crop, Rotate এবং Preview করার ব্যবস্থা থাকবে।
+
+## ৯.৭ Student Biometric KYC
+
+প্রতিটি শিক্ষার্থীর জন্য Face Biometric Enrollment Module থাকবে।
+
+এখানে Camera ব্যবহার করে শিক্ষার্থীর মুখের একাধিক বৈশিষ্ট্য সংগ্রহ করা হবে।
+
+Liveness Detection-এর জন্য প্রয়োজন অনুযায়ী:
+
+- চোখের পলক ফেলা।
+- ডানে তাকানো।
+- বামে তাকানো।
+- সামনে তাকানো।
+- প্রয়োজন অনুযায়ী অন্যান্য নিরাপদ নির্দেশনা।
+
+Face Enrollment-এর সময় সুন্দর Scanning Animation থাকবে।
+
+Enrollment সফল হলে শিক্ষার্থীর Biometric Enrollment Status প্রদর্শিত হবে।
+
+**গুরুত্বপূর্ণ নিরাপত্তা নির্দেশনা:**
+
+- মুখের Video বা Face Template সংরক্ষণে শক্তিশালী Encryption ব্যবহার করতে হবে।
+- Raw Biometric Video অনির্দিষ্টকাল সংরক্ষণ করা যাবে না।
+- প্রয়োজনীয় Consent ও Guardian Authorization রাখতে হবে।
+- Face Recognition-কে QR Code এবং Manual Attendance-এর বিকল্পের পাশাপাশি রাখতে হবে।
+- শুধু ছবি মিলিয়ে শিক্ষার্থী শনাক্ত করার পরিবর্তে Liveness Detection ব্যবহার করতে হবে।
+- False Match এবং Spoofing প্রতিরোধের ব্যবস্থা থাকতে হবে।
+- Biometric Data শুধু অনুমোদিত Admin দেখতে ও পরিবর্তন করতে পারবে।
+- Biometric Feature-এর জন্য বাস্তবসম্মত SDK বা Engine ব্যবহার করতে হবে। Fake Recognition তৈরি করা যাবে না।
+
+## ৯.৮ Admission Fee
+
+Default Admission Fee:
+
+**৫০০ টাকা।**
+
+Settings থেকে ভর্তি ফি পরিবর্তন করা যাবে।
+
+ভর্তি Form-এ স্বয়ংক্রিয়ভাবে ভর্তি ফি প্রদর্শিত হবে।
+
+প্রয়োজনে Discount বা Fee Waiver-এর ব্যবস্থা থাকবে।
+
+## ৯.৯ Admission Form Generation
+
+শিক্ষার্থী ভর্তি সম্পন্ন করুন বাটনে ক্লিক করলে:
+
+১. সমস্ত তথ্য Validation হবে।
+
+২. শিক্ষার্থীর Unique Student ID তৈরি হবে।
+
+৩. শিক্ষার্থীর ভর্তি তথ্য Database-এ Save হবে।
+
+৪. শিক্ষার্থীর জন্য Profile তৈরি হবে।
+
+৫. Admission Fee Transaction তৈরি হবে।
+
+৬. Admission Form PDF এবং PNG হিসেবে Generate হবে।
+
+### Admission Form Design
+
+আমি যে Admission Form-এর Reference Image দেব, সেটিকে মূল Design Reference হিসেবে অনুসরণ করতে হবে।
+
+হুবহু Layout, Section Arrangement, Table Structure, Header, Border, Typography এবং Signature Area অনুসরণ করতে হবে।
+
+ফরমে থাকবে:
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম ও ঠিকানা।
+- Admission Form Heading।
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর ব্যক্তিগত তথ্য।
+- পিতা-মাতার তথ্য।
+- ঠিকানা।
+- একাডেমিক তথ্য।
+- ভর্তি ফি।
+- শিক্ষার্থীর নিয়মাবলি।
+- অভিভাবকের অঙ্গীকার।
+- অভিভাবকের Signature।
+- শিক্ষার্থীর Signature।
+- মুহতামিমের Signature।
+- প্রতিষ্ঠানের সিলের স্থান।
+
+PDF এবং PNG উভয় Format-এ Download করা যাবে।
+
+A4 Print-Ready Layout হতে হবে।
+
+---
+
+# ১০. Student List Module
+
+শিক্ষার্থী তালিকা বাটনে ক্লিক করলে সব শিক্ষার্থীর তালিকা প্রদর্শিত হবে।
+
+### Smart Search
+
+নিচের যেকোনো তথ্য দিয়ে Search করা যাবে:
+
+- শিক্ষার্থীর নাম বাংলা।
+- শিক্ষার্থীর নাম English।
+- Student ID।
+- Serial Number।
+- Roll Number।
+- পিতার নাম।
+- মাতার নাম।
+- মোবাইল নম্বর।
+- জন্মনিবন্ধন নম্বর।
+- শ্রেণি।
+
+Search হবে Fast এবং Instant।
+
+### Manual Filter
+
+- শ্রেণি।
+- শিক্ষাবর্ষ।
+- আবাসিক/অনাবাসিক।
+- সক্রিয়/নিষ্ক্রিয়।
+- ভর্তি তারিখ।
+- লিঙ্গ।
+
+### Student List Design
+
+প্রতিটি Student Card-এ থাকবে:
+
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- পিতার নাম।
+- Serial Number।
+- Student ID।
+- Class Name।
+- Admission Date।
+- Active/Inactive Status।
+
+Active Status সবুজ রঙে প্রদর্শিত হবে।
+
+Inactive Status আলাদা রঙে প্রদর্শিত হবে।
+
+শ্রেণি অনুযায়ী শিক্ষার্থীদের ধারাবাহিকভাবে সাজানো যাবে।
+
+---
+
+# ১১. Student Profile Module
+
+শিক্ষার্থীর List Item-এ ক্লিক করলে সম্পূর্ণ Student Profile Screen খুলবে।
+
+### Profile Header
+
+- গোলাকার Profile Picture।
+- শিক্ষার্থীর নাম।
+- Student ID।
+- Roll Number।
+- Class।
+- Active/Inactive Status।
+- Admission Date।
+
+### Personal Details
+
+ভর্তির সময় নেওয়া প্রতিটি তথ্য এখানে প্রদর্শিত হবে।
+
+- ব্যক্তিগত তথ্য।
+- জন্মনিবন্ধন তথ্য।
+- পিতার তথ্য।
+- মাতার তথ্য।
+- NID Information।
+- ঠিকানা।
+- একাডেমিক তথ্য।
+- ভর্তি তথ্য।
+- আবাসিক তথ্য।
+- অভিভাবকের যোগাযোগ।
+
+### Document Gallery
+
+- Birth Certificate Scan।
+- Father's NID।
+- Mother's NID।
+- Student Photograph।
+- Biometric Enrollment Record।
+
+অনুমোদিত Admin এগুলো দেখতে পারবে।
+
+### Edit System
+
+Profile ডিফল্টভাবে View Mode-এ থাকবে।
+
+Edit Icon-এ ক্লিক করলে Editable Mode চালু হবে।
+
+সেখানে প্রয়োজনীয় তথ্য Edit করা যাবে।
+
+Biometric পুনরায় Enrollment করার সুবিধা থাকবে।
+
+পুরোনো তথ্যের পরিবর্তনের ইতিহাস রাখতে হবে।
+
+### Profile Tabs
+
+১. Overview।
+
+২. Personal Information।
+
+৩. Academic Information।
+
+৪. Attendance History।
+
+৫. Fee History।
+
+৬. Examination Results।
+
+৭. Documents।
+
+৮. Certificates।
+
+৯. Activity History।
+
+### Profile Quick Actions
+
+- ফি সংগ্রহ করুন।
+- হাজিরা নিন।
+- ফলাফল ইনপুট করুন।
+- মার্কশিট দেখুন।
+- Admit Card তৈরি করুন।
+- ID Card তৈরি করুন।
+- Certificate তৈরি করুন।
+- অভিভাবককে WhatsApp Message করুন।
+- অভিভাবককে Call করুন।
+- Guardian Panel তৈরি করুন।
+- Student Status পরিবর্তন করুন।
+- Edit Profile।
+- Delete Student।
+
+### Recycle Bin
+
+Delete করলে শিক্ষার্থীর তথ্য সরাসরি Permanent Delete হবে না।
+
+প্রথমে Recycle Bin-এ যাবে।
+
+সেখান থেকে:
+
+- Restore।
+- Permanent Delete।
+- Delete Confirmation।
+
+Restore করলে পূর্বের Profile, Fee History, Attendance এবং Result History অক্ষত থাকবে।
+
+Permanent Delete করার সময় সংশ্লিষ্ট আর্থিক রেকর্ডের Audit Trail এবং আইনগতভাবে প্রয়োজনীয় হিসাব সংরক্ষণের নীতি অনুসরণ করতে হবে।
+
+### Additional Profile Features
+
+- Student Timeline।
+- Guardian Contact History।
+- Fee Due Summary।
+- Attendance Percentage।
+- Academic Performance Chart।
+- Student Promotion।
+- Class Transfer।
+- Student Graduation।
+- Alumni Archive।
+- Student Status History।
+
+---
+
+# ১২. Student ID Card, Admit Card, Marksheet এবং Certificate
+
+এই চারটি ডকুমেন্টের জন্য পৃথক Design Template Management System তৈরি করতে হবে।
+
+আমি যে Reference Images দেব, সেগুলো অনুসরণ করতে হবে।
+
+## ID Card
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম।
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- Student ID।
+- Roll Number।
+- Class।
+- Session।
+- পিতার নাম।
+- যোগাযোগ নম্বর।
+- QR Code।
+- প্রতিষ্ঠানের ঠিকানা।
+- অনুমোদিত স্বাক্ষর।
+
+## Admit Card
+
+- প্রতিষ্ঠানের Header।
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- Student ID।
+- Class।
+- Examination Name।
+- Examination Date।
+- Subject List।
+- Exam Schedule।
+- Signature।
+
+## Marksheet
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম ও ঠিকানা।
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- পিতার নাম।
+- Student ID।
+- Class।
+- Session।
+- Examination Name।
+- Subject-wise Marks।
+- Total Marks।
+- Obtained Marks।
+- Percentage।
+- Grade।
+- GPA।
+- Position।
+- Result Status।
+- Signature।
+
+## Certificate
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম।
+- Certificate Title।
+- শিক্ষার্থীর নাম।
+- পিতার নাম।
+- শিক্ষার্থীর ID।
+- Class।
+- Session।
+- অর্জিত ফলাফল।
+- প্রশংসাপত্রের বিবরণ।
+- Certificate Serial।
+- Issue Date।
+- Authorized Signature।
+- Seal।
+
+সব ডকুমেন্ট PDF এবং PNG-তে Export করা যাবে।
+
+---
+
+# ১৩. Fee Collection Module
+
+ফি সংগ্রহের জন্য আলাদা Modern Payment Screen থাকবে।
+
+### Step 1: Class Selection
+
+প্রথমে শ্রেণি নির্বাচন করতে হবে।
+
+### Step 2: Student Selection
+
+নির্বাচিত শ্রেণির শিক্ষার্থীদের তালিকা আসবে।
+
+Search করে শিক্ষার্থী নির্বাচন করা যাবে।
+
+### Step 3: Fee Type
+
+Dropdown থেকে Fee Type নির্বাচন করা যাবে।
+
+Default Fee Types:
+
+১. মাসিক ফি।
+
+২. আবাসিক মাসিক ফি।
+
+৩. অনাবাসিক মাসিক ফি।
+
+৪. প্রথম সাময়িক পরীক্ষার ফি।
+
+৫. দ্বিতীয় সাময়িক পরীক্ষার ফি।
+
+৬. বার্ষিক পরীক্ষার ফি।
+
+৭. ভর্তি ফি।
+
+৮. নবায়ন ফি।
+
+৯. ভ্রমণ ফি।
+
+১০. অন্যান্য ফি।
+
+অন্যান্য ফি নির্বাচন করলে Description লেখার Option থাকবে।
+
+### Step 4: Payment Information
+
+- শিক্ষার্থীর নাম।
+- Student ID।
+- Class।
+- Fee Type।
+- Payment Month।
+- Payment Year।
+- Amount।
+- Discount।
+- Previous Due।
+- Total Payable।
+- Paid Amount।
+- Remaining Due।
+- Payment Date।
+- Payment Method।
+
+### Payment Methods
+
+- Cash।
+- Nagad।
+- bKash।
+- Rocket।
+- Bank Transfer।
+- Other।
+
+Transaction ID এবং Payment Reference রাখার ব্যবস্থা থাকবে।
+
+### Fee Confirmation
+
+ফি সংগ্রহ নিশ্চিত করুন বাটনে ক্লিক করলে:
+
+১. Transaction Database-এ Save হবে।
+
+২. শিক্ষার্থীর Fee Ledger Update হবে।
+
+৩. Financial Summary Update হবে।
+
+৪. Due Amount পুনরায় Calculate হবে।
+
+৫. Payment Receipt তৈরি হবে।
+
+৬. Receipt PDF অথবা PNG-তে Download করা যাবে।
+
+### Payment Receipt Design
+
+আমার দেওয়া Receipt Reference Image অনুসরণ করতে হবে।
+
+Receipt-এ থাকবে:
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম।
+- ঠিকানা।
+- Receipt Number।
+- Student ID।
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- পিতার নাম।
+- শ্রেণি।
+- Fee Type।
+- Payment Month।
+- Payment Date।
+- Total Amount।
+- Paid Amount।
+- Due Amount।
+- Payment Method।
+- Transaction ID।
+- গ্রহণকারীর স্বাক্ষর।
+
+Receipt A4 অথবা Compact Thermal Receipt Format-এ Export করার সুবিধা থাকবে।
+
+---
+
+# ১৪. Fee Report Module
+
+এই মডিউলে সমস্ত Payment History ধারাবাহিকভাবে প্রদর্শিত হবে।
+
+### Recent Payment List
+
+প্রতিটি Payment Item-এ থাকবে:
+
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- পিতার নাম।
+- Student ID।
+- Class।
+- Fee Type।
+- Payment Amount।
+- Payment Date।
+- Receipt Number।
+
+সর্বশেষ Payment প্রথমে প্রদর্শিত হবে।
+
+### Payment Details
+
+কোনো Payment-এ ক্লিক করলে সম্পূর্ণ Details Screen খুলবে।
+
+সেখানে Receipt পুনরায় Download করা যাবে।
+
+প্রয়োজনীয় অনুমতি অনুযায়ী সংশোধন করা যাবে।
+
+প্রতিটি Edit-এর Audit History রাখতে হবে।
+
+### Filter System
+
+- Date Range।
+- Month।
+- Year।
+- Class।
+- Student।
+- Fee Type।
+- Payment Method।
+- Transaction Status।
+- Paid/Due।
+
+### Financial Summary
+
+- Total Collection।
+- Monthly Collection।
+- Yearly Collection।
+- Class-wise Collection।
+- Fee Type-wise Collection।
+- Total Due।
+- Pending Payment।
+- Refunded Amount।
+
+### Monthly Report
+
+মাস ও বছর নির্বাচন করলে:
+
+- কতজন শিক্ষার্থী পেমেন্ট করেছে।
+- মোট কত টাকা আদায় হয়েছে।
+- কোন শ্রেণিতে কত টাকা আদায় হয়েছে।
+- কোন Fee Type থেকে কত টাকা এসেছে।
+- কতজন শিক্ষার্থী বকেয়া রেখেছে।
+
+সব তথ্য দেখাবে।
+
+### PDF and PNG Report
+
+A4 Size Report তৈরি করতে হবে।
+
+প্রতি পৃষ্ঠায় সর্বোচ্চ ৩০ জন শিক্ষার্থীর Payment Record থাকবে।
+
+৩০ জনের বেশি হলে স্বয়ংক্রিয়ভাবে নতুন Page তৈরি হবে।
+
+৩০ জনের কম বা সমান হলে এক পৃষ্ঠায় থাকবে।
+
+Report Header:
+
+- প্রতিষ্ঠানের Logo।
+- প্রতিষ্ঠানের নাম।
+- ঠিকানা।
+- Report Title।
+- নির্বাচিত Month/Year।
+- Selected Class।
+- Report Generation Date।
+
+Table Columns:
+
+1. Serial।
+2. Student ID।
+3. Student Name।
+4. Father's Name।
+5. Class।
+6. Fee Type।
+7. Paid Amount।
+8. Payment Date।
+
+প্রতিটি Report-এর শেষে Total Collection প্রদর্শিত হবে।
+
+PDF এবং PNG উভয় Format-এ Download করা যাবে।
+
+### Financial Integrity
+
+কোনো Payment Delete করলে তা Recycle Bin-এ যাবে।
+
+সেখানে Restore করলে আগের হিসাব স্বয়ংক্রিয়ভাবে ফিরে আসবে।
+
+Permanent Delete করার আগে Confirmation নিতে হবে।
+
+Payment Edit করলে পুরোনো এবং নতুন Amount-এর Difference অনুযায়ী হিসাব Update হবে।
+
+একই Transaction একাধিকবার Count করা যাবে না।
+
+গুরুত্বপূর্ণ আর্থিক রেকর্ডের Audit Log সংরক্ষণ করতে হবে।
+
+---
+
+# ১৫. Complete Financial Management
+
+শুধু ফি সংগ্রহ নয়, প্রতিষ্ঠানের সম্পূর্ণ আর্থিক হিসাব পরিচালনার জন্য আলাদা Financial Management Module তৈরি করতে হবে।
+
+### Income Management
+
+- Admission Fee।
+- Monthly Fee।
+- Examination Fee।
+- Donation।
+- Grant।
+- Other Income।
+
+### Expense Management
+
+- শিক্ষক বেতন।
+- কর্মচারী বেতন।
+- খাদ্য খরচ।
+- বিদ্যুৎ বিল।
+- পানি বিল।
+- চিকিৎসা খরচ।
+- শিক্ষা উপকরণ।
+- ভবন রক্ষণাবেক্ষণ।
+- যাতায়াত।
+- অন্যান্য ব্যয়।
+
+### Financial Dashboard
+
+- Total Income।
+- Total Expense।
+- Current Balance।
+- Monthly Income।
+- Monthly Expense।
+- Net Profit/Surplus।
+- Pending Dues।
+
+### Additional Features
+
+- Expense Category।
+- Expense Voucher।
+- Income Voucher।
+- Cashbook।
+- Ledger।
+- Monthly Financial Report।
+- Yearly Financial Report।
+- Date-wise Report।
+- Income vs Expense Chart।
+- Opening Balance।
+- Closing Balance।
+- Transaction History।
+
+সকল আর্থিক হিসাব নির্ভুলভাবে Double-Entry Accounting Principles অথবা সমমানের নির্ভরযোগ্য Ledger Model অনুসরণ করে তৈরি করতে হবে।
+
+কোনো Payment বা Expense Edit/Delete/Restore হলে Ledger পুনরায় সঠিকভাবে গণনা করতে হবে।
+
+---
+
+# ১৬. Student Attendance Module
+
+হাজিরা নেওয়ার জন্য তিনটি প্রধান পদ্ধতি থাকবে।
+
+১. Manual Attendance।
+
+২. Face Biometric Attendance।
+
+৩. QR Code Attendance।
+
+## ১৬.১ Manual Attendance
+
+প্রথমে Class নির্বাচন করতে হবে।
+
+নির্বাচিত শ্রেণির সমস্ত শিক্ষার্থী List আকারে আসবে।
+
+প্রতিটি শিক্ষার্থীর পাশে থাকবে:
+
+- ছবি।
+- নাম।
+- পিতার নাম।
+- Student ID।
+- Roll।
+- Class।
+
+Attendance Status:
+
+- Present।
+- Absent।
+- Leave।
+
+বাংলা Interface-এ:
+
+- উপস্থিত।
+- অনুপস্থিত।
+- ছুটি।
+
+একটি Click-এ Status নির্বাচন করা যাবে।
+
+Bulk Attendance এবং Select All Present সুবিধা থাকবে।
+
+Attendance Save করার আগে Confirmation নিতে হবে।
+
+## ১৬.২ Face Biometric Attendance
+
+একটি Premium Face Scanner Screen তৈরি করতে হবে।
+
+Camera চালু হলে শিক্ষার্থীর মুখ শনাক্ত করার জন্য Live Face Detection চলবে।
+
+Scanning Screen-এ থাকবে:
+
+- Camera Preview।
+- Face Detection Frame।
+- Scanning Animation।
+- Liveness Indicator।
+- Verification Status।
+
+শিক্ষার্থী Camera-র সামনে এলে তার Face Template-এর সঙ্গে Match করতে হবে।
+
+Liveness Verification সফল এবং Face Match নির্ভরযোগ্য হলে Attendance Record তৈরি হবে।
+
+### Success Animation
+
+সফলভাবে শনাক্ত হলে:
+
+১. একটি সুন্দর Success Animation প্রদর্শিত হবে।
+
+২. শিক্ষার্থীর ছবি দেখা যাবে।
+
+৩. শিক্ষার্থীর নাম দেখা যাবে।
+
+৪. Student ID দেখা যাবে।
+
+৫. Class দেখা যাবে।
+
+৬. উপস্থিতির সময় দেখা যাবে।
+
+৭. Attendance Successful Message প্রদর্শিত হবে।
+
+কিছুক্ষণ পর স্বয়ংক্রিয়ভাবে পরবর্তী Scanning-এর জন্য প্রস্তুত হবে।
+
+### Security
+
+- Face Spoofing Prevention।
+- Liveness Detection।
+- Duplicate Attendance Prevention।
+- Confidence Threshold।
+- Manual Override।
+- Failed Recognition Handling।
+- Authorized Biometric Access।
+
+একই দিনে একই শিক্ষার্থীর একাধিক Attendance যেন ভুলভাবে তৈরি না হয়।
+
+Biometric Attendance বাস্তব Device Capability এবং উপযুক্ত SDK-এর মাধ্যমে বাস্তবায়ন করতে হবে।
+
+## ১৬.৩ QR Attendance
+
+প্রতিটি শিক্ষার্থীর জন্য Unique QR Code তৈরি হবে।
+
+QR Code-এ সরাসরি সংবেদনশীল ব্যক্তিগত তথ্য রাখা যাবে না।
+
+QR Code-এর মধ্যে Secure Student Identifier অথবা Signed Token ব্যবহার করতে হবে।
+
+Admin Scanner চালু করে শিক্ষার্থীর QR Code Scan করলে:
+
+- শিক্ষার্থী শনাক্ত হবে।
+- শিক্ষার্থীর ছবি প্রদর্শিত হবে।
+- নাম ও ID দেখা যাবে।
+- Attendance Save হবে।
+- Success Animation দেখাবে।
+
+QR Code Duplicate বা Unauthorized ব্যবহারের বিরুদ্ধে Validation থাকতে হবে।
+
+## ১৬.৪ Attendance Management
+
+- Class-wise Attendance।
+- Date-wise Attendance।
+- Session-wise Attendance।
+- Bulk Attendance।
+- Attendance Edit।
+- Attendance Correction।
+- Attendance Lock।
+- Attendance History।
+- Attendance Percentage।
+
+---
+
+# ১৭. Attendance Report Module
+
+Attendance Report Screen-এ আজকের সারসংক্ষেপ থাকবে।
+
+### Summary Cards
+
+- মোট শিক্ষার্থী।
+- উপস্থিত।
+- অনুপস্থিত।
+- ছুটিতে।
+
+প্রতিটি Card-এ Click করলে সংশ্লিষ্ট শিক্ষার্থীদের List খুলবে।
+
+### Attendance List
+
+প্রতিটি শিক্ষার্থীর:
+
+- ছবি।
+- নাম।
+- পিতার নাম।
+- Student ID।
+- Class।
+- Attendance Status।
+- Attendance Time।
+
+প্রদর্শিত হবে।
+
+### Ranking System
+
+যে শিক্ষার্থীর Attendance Percentage বেশি, সে উপরের দিকে থাকবে।
+
+সর্বোচ্চ উপস্থিতি থেকে সর্বনিম্ন উপস্থিতি অনুযায়ী Ranking থাকবে।
+
+সমান Percentage হলে উপযুক্ত Tie Handling করতে হবে।
+
+### Student Attendance Details
+
+কোনো শিক্ষার্থীর নামের ওপর Click করলে তার Attendance Profile খুলবে।
+
+দেখা যাবে:
+
+- Total Present।
+- Total Absent।
+- Total Leave।
+- Attendance Percentage।
+- Monthly Attendance Chart।
+- Yearly Attendance Chart।
+
+### Filter
+
+- Month।
+- Year।
+- Date Range।
+- Class।
+- Student।
+- Attendance Status।
+
+### Export
+
+- Monthly Attendance Report।
+- Yearly Attendance Report।
+- Student Individual Attendance Report।
+- Class-wise Attendance Report।
+- Complete Attendance History।
+
+PDF ও PNG Format-এ Download করা যাবে।
+
+---
+
+# ১৮. Examination and Result Input Module
+
+এই মডিউল সম্পূর্ণ Dynamic হবে।
+
+### Step 1: Class Selection
+
+Settings থেকে তৈরি করা শ্রেণিগুলো Dropdown-এ আসবে।
+
+### Step 2: Examination Selection
+
+Default Examination Types:
+
+১. সাপ্তাহিক পরীক্ষা।
+
+২. মাসিক পরীক্ষা।
+
+৩. প্রথম সাময়িক পরীক্ষা।
+
+৪. দ্বিতীয় সাময়িক পরীক্ষা।
+
+৫. বার্ষিক পরীক্ষা।
+
+এছাড়াও Custom Examination তৈরি করা যাবে।
+
+### Step 3: Session Selection
+
+শিক্ষাবর্ষ নির্বাচন করতে হবে।
+
+### Step 4: Student Selection
+
+নির্বাচিত শ্রেণির শিক্ষার্থীদের তালিকা আসবে।
+
+### Step 5: Subject-wise Marks Input
+
+নির্বাচিত শিক্ষার্থীর শ্রেণি অনুযায়ী Subject স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে।
+
+প্রতিটি Subject-এর জন্য দুটি Input Field থাকবে।
+
+- Total Marks।
+- Obtained Marks।
+
+উদাহরণ:
+
+বাংলা: ১০০-এর মধ্যে ৮০।
+
+ইংরেজি: ১০০-এর মধ্যে ৮৫।
+
+গণিত: ১০০-এর মধ্যে ৯০।
+
+### Automatic Calculation
+
+- Subject-wise Marks।
+- Total Full Marks।
+- Total Obtained Marks।
+- Percentage।
+- Grade।
+- GPA।
+- Pass/Fail।
+- Position।
+
+সবকিছু স্বয়ংক্রিয়ভাবে Calculate হবে।
+
+Obtained Marks কখনো Total Marks-এর বেশি হতে পারবে না।
+
+### Grading System
+
+Settings থেকে Grading Scale পরিবর্তন করা যাবে।
+
+Default হিসেবে বাংলাদেশে প্রচলিত শিক্ষাপ্রতিষ্ঠানভিত্তিক গ্রেডিং পদ্ধতি Configure করা যাবে।
+
+প্রতিটি প্রতিষ্ঠানের জন্য Pass Marks এবং Subject-wise Grading Rules পরিবর্তনযোগ্য হতে হবে।
+
+---
+
+# ১৯. Examination Result Report
+
+Result Report Screen-এ থাকবে:
+
+- Class Selection।
+- Examination Selection।
+- Session Selection।
+- Search।
+- Filter।
+
+Selection সম্পন্ন হলে ওই শ্রেণির সমস্ত শিক্ষার্থীর Result List প্রদর্শিত হবে।
+
+### Result List Design
+
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- পিতার নাম।
+- Student ID।
+- Roll Number।
+- Total Marks।
+- Percentage।
+- Grade।
+- GPA।
+- Position।
+- Result Status।
+
+সর্বোচ্চ ফলাফলকারী শিক্ষার্থী প্রথমে থাকবে।
+
+### Result Details
+
+কোনো শিক্ষার্থীর ওপর Click করলে তার সম্পূর্ণ Marksheet Details খুলবে।
+
+Admin যেকোনো Subject-এর Marks Edit করতে পারবে।
+
+Edit করার পর সব Calculation স্বয়ংক্রিয়ভাবে Update হবে।
+
+### Bulk Marksheet Generation
+
+একটি Button থাকবে:
+
+**Download All Marksheets**
+
+এতে Click করলে নির্বাচিত শ্রেণি, পরীক্ষা ও শিক্ষাবর্ষের সকল শিক্ষার্থীর Marksheet একটি PDF File-এ Generate হবে।
+
+একই সঙ্গে Individual Marksheet Download করা যাবে।
+
+Export Format:
+
+- PDF।
+- PNG।
+
+### Marksheet Design
+
+আমার দেওয়া Marksheet Reference Image অনুসরণ করতে হবে।
+
+Layout, Header, Logo, Student Photo, Table, Border, Typography, Subject Arrangement, Result Summary এবং Signature Area যথাসম্ভব হুবহু অনুসরণ করতে হবে।
+
+---
+
+# ২০. Guardian Notice and Messaging Module
+
+এই মডিউল থেকে অভিভাবকদের কাছে Notice ও Message পাঠানো যাবে।
+
+### Class Selection
+
+- All Classes।
+- নির্দিষ্ট Class।
+
+### Student Selection
+
+- All Students।
+- Selected Students।
+- Individual Student।
+
+### Message Types
+
+১. মাদরাসায় উপস্থিত হওয়ার আহ্বান।
+
+২. মাসিক ফি প্রদানের অনুরোধ।
+
+৩. মাসিক ফি জমা হয়েছে।
+
+৪. পরীক্ষার ফলাফল প্রকাশ।
+
+৫. মার্কশিট প্রস্তুত হয়েছে।
+
+৬. মাদরাসা ছুটির নোটিশ।
+
+৭. পরীক্ষার ফি প্রদানের অনুরোধ।
+
+৮. জরুরি ভিত্তিতে মাদরাসায় উপস্থিত হওয়ার আহ্বান।
+
+৯. অন্যান্য নোটিশ।
+
+প্রতিটি Message Type-এর জন্য বাংলা ও English Default Message Template থাকবে।
+
+### Message Preview
+
+Type নির্বাচন করলে স্বয়ংক্রিয়ভাবে একটি সুন্দর Message তৈরি হবে।
+
+প্রয়োজন অনুযায়ী Admin Message Edit করতে পারবে।
+
+Dynamic Variables থাকবে:
+
+- Guardian Name।
+- Student Name।
+- Student ID।
+- Class।
+- Fee Amount।
+- Due Amount।
+- Exam Name।
+- Result।
+- Date।
+
+### Message Sending
+
+SMS App অথবা WhatsApp-এর মাধ্যমে Message পাঠানোর সুবিধা থাকবে।
+
+Android ও iOS-এ উপযুক্ত Share/SMS Intent ব্যবহার করতে হবে।
+
+Desktop এবং Web-এ উপযুক্ত Messaging Link বা Supported Integration ব্যবহার করতে হবে।
+
+মনে রাখতে হবে, শুধু SMS Application খুললেই Message স্বয়ংক্রিয়ভাবে পাঠানো হয় না। ব্যবহারকারীর অনুমোদন অনুযায়ী Message পাঠানোর ব্যবস্থা করতে হবে।
+
+### Additional Features
+
+- Message History।
+- Sent Status।
+- Pending Messages।
+- Message Templates।
+- Individual Notice।
+- Class-wise Notice।
+- Emergency Notice।
+- Guardian Notification।
+
+---
+
+# ২১. Guardian Panel – Complete Features
+
+Guardian Panel হবে আলাদা Role-Based Interface।
+
+অভিভাবক Login করলে শুধু অনুমোদিত শিক্ষার্থীর তথ্য দেখতে পাবে।
+
+### Guardian Dashboard
+
+- শিক্ষার্থীর ছবি।
+- শিক্ষার্থীর নাম।
+- Student ID।
+- Class।
+- Current Attendance।
+- Monthly Attendance Percentage।
+- Current Fee Due।
+- Recent Payment।
+- Latest Result।
+- Latest Notice।
+
+### Guardian Student Profile
+
+Admin Panel-এর Student Profile-এর মতোই তথ্য প্রদর্শিত হবে।
+
+কিন্তু সম্পূর্ণ Read-Only থাকবে।
+
+### Online Fee Payment
+
+অভিভাবক এখান থেকে ফি পরিশোধের আবেদন করতে পারবে।
+
+Payment Gateway অথবা অনুমোদিত Payment Provider Integration করতে হবে।
+
+প্রাথমিকভাবে Payment Methods:
+
+- bKash।
+- Nagad।
+- Rocket।
+- Bank।
+- Supported Payment Gateway।
+
+Payment Submit হলে সেটি Pending Verification হিসেবে Admin Panel-এ যাবে।
+
+Admin যাচাই করে Accept করলে:
+
+১. Payment Confirm হবে।
+
+২. শিক্ষার্থীর Fee Ledger Update হবে।
+
+৩. Guardian Panel-এ Notification যাবে।
+
+৪. Payment Receipt Generate হবে।
+
+৫. Payment History Update হবে।
+
+**গুরুত্বপূর্ণ:** Payment Provider-এর বাস্তব API ও Merchant Credentials ছাড়া কোনো Payment-কে Successful হিসেবে দেখানো যাবে না।
+
+### Guardian Downloads
+
+- Admission Information।
+- Fee Receipt।
+- Fee Report।
+- Attendance Report।
+- Marksheet।
+- Admit Card।
+- Certificate।
+- অন্যান্য অনুমোদিত Document।
+
+### Guardian Notifications
+
+- New Notice।
+- Fee Due Reminder।
+- Payment Approved।
+- Payment Rejected।
+- Attendance Alert।
+- Exam Notice।
+- Result Published।
+- Important Announcement।
+
+---
+
+# ২২. Settings Module – Complete Configuration Center
+
+Settings হবে সম্পূর্ণ সফটওয়্যারের কেন্দ্রীয় Configuration Panel।
+
+এখানে নিচের Section থাকবে।
+
+## ২২.১ Institution Settings
+
+প্রতিষ্ঠানের সমস্ত তথ্য Edit করা যাবে।
+
+- Logo।
+- Name Bangla।
+- Name English।
+- Address।
+- Establishment Year।
+- Registration Number।
+- EIIN।
+- Founder।
+- Director।
+- Contact।
+- অন্যান্য তথ্য।
+
+## ২২.২ Academic Settings
+
+### Create Class
+
+নতুন শ্রেণি তৈরি করা যাবে।
+
+প্রতিটি শ্রেণির জন্য:
+
+- Class Name Bangla।
+- Class Name English।
+- Class Code।
+- Class Serial।
+- Class Type।
+- Active/Inactive Status।
+
+### Subject Management
+
+প্রতিটি শ্রেণির অধীনে Subject তৈরি করা যাবে।
+
+- Subject Name Bangla।
+- Subject Name English।
+- Subject Code।
+- Full Marks।
+- Pass Marks।
+- Subject Type।
+- Optional/Compulsory।
+
+### Edit and Delete
+
+- Create Class।
+- Edit Class।
+- Delete Class।
+- Create Subject।
+- Edit Subject।
+- Delete Subject।
+- Reorder Classes।
+- Reorder Subjects।
+
+কোনো শ্রেণি বা Subject-এ পুরোনো শিক্ষার্থীর তথ্য যুক্ত থাকলে Delete করার আগে সতর্কতা এবং নিরাপদ Archive System রাখতে হবে।
+
+## ২২.৩ Fee Settings
+
+- Admission Fee।
+- Monthly Fee।
+- Residential Fee।
+- Non-Residential Fee।
+- Examination Fee।
+- Renewal Fee।
+- Other Fees।
+- Fee Due Rules।
+- Discount Rules।
+- Payment Methods।
+
+## ২২.৪ Examination Settings
+
+- Examination Types।
+- Grading Scale।
+- GPA Rules।
+- Pass Marks।
+- Full Marks।
+- Position Rules।
+- Session Management।
+
+## ২২.৫ Attendance Settings
+
+- Attendance Session।
+- Attendance Time।
+- Late Attendance Rules।
+- Leave Rules।
+- Biometric Settings।
+- QR Settings।
+
+## ২২.৬ Language Settings
+
+দুটি ভাষা থাকবে:
+
+- বাংলা।
+- English।
+
+Default Language: বাংলা।
+
+বাংলা নির্বাচন করলে সমস্ত UI, Button, Label, Message, Notification, Report, PDF, PNG, Receipt, Marksheet, Admit Card এবং Certificate বাংলায় প্রদর্শিত হবে।
+
+English নির্বাচন করলে সমস্ত কিছু ইংরেজিতে হবে।
+
+একটি ভাষা নির্বাচনের পর অন্য ভাষার কোনো শব্দ UI-তে অবশিষ্ট থাকা যাবে না, প্রয়োজনীয় Proper Noun এবং প্রতিষ্ঠানের মূল নিবন্ধিত নামের ব্যতিক্রম ছাড়া।
+
+কোনো Text সরাসরি Widget-এ Hardcode করা যাবে না।
+
+সম্পূর্ণ Application Localization System ব্যবহার করতে হবে।
+
+## ২২.৭ Theme Settings
+
+- Light Mode।
+- Dark Mode।
+- System Mode।
+- Single Color।
+- Gradient।
+- Image-based Theme।
+- Font Size।
+- Custom Typography।
+- Restore Default Theme।
+
+## ২২.৮ Notification Settings
+
+- Push Notification।
+- Local Notification।
+- Attendance Notification।
+- Payment Notification।
+- Fee Due Reminder।
+- Exam Reminder।
+- Backup Reminder।
+- Guardian Login Request।
+
+## ২২.৯ Security Settings
+
+- Admin Gmail।
+- Authorized Devices।
+- Device Login History।
+- Session Management।
+- App Lock।
+- Biometric Lock।
+- Permission Management।
+- Audit Logs।
+- Data Access History।
+
+## ২২.১০ Backup and Restore
+
+সম্পূর্ণ Backup and Restore System তৈরি করতে হবে।
+
+### Export Backup
+
+Export Button-এ Click করলে সম্পূর্ণ Application Data Backup হবে।
+
+Backup-এর মধ্যে থাকবে:
+
+- Institution Information।
+- Student Records।
+- Student Photos।
+- Birth Certificate Images।
+- Parents' NID Images।
+- Academic Records।
+- Fee Transactions।
+- Financial Records।
+- Attendance Records।
+- Examination Records।
+- Marksheet Data।
+- Documents।
+- Guardian Accounts।
+- Settings।
+- Theme Configuration।
+- Necessary Biometric Records অথবা সুরক্ষিত পুনরুদ্ধারযোগ্য Biometric References।
+
+Backup-এর মধ্যে Database এবং Media Files উভয়ই থাকতে হবে।
+
+সব Data একটি Secure Encrypted Backup Package-এ সংরক্ষণ করতে হবে।
+
+Sensitive Biometric Data-এর Backup আলাদা Encryption ও Access Protection-এর অধীনে রাখতে হবে।
+
+### Import Backup
+
+Import Button-এ Click করলে Backup File নির্বাচন করা যাবে।
+
+Import করার আগে:
+
+- File Validation।
+- Version Check।
+- Integrity Check।
+- Encryption Verification।
+- Duplicate Detection।
+- Compatibility Check।
+
+করতে হবে।
+
+Import সফল হলে সমস্ত তথ্য পুনরুদ্ধার হবে।
+
+আগের Data Replace হবে নাকি Merge হবে, তা ব্যবহারকারীকে স্পষ্টভাবে নির্বাচন করতে দিতে হবে।
+
+Backup Import-এর আগে বর্তমান Data-এর একটি Automatic Safety Backup তৈরি করতে হবে।
+
+### Cloud Synchronization
+
+Cloud-এ তথ্য স্বয়ংক্রিয়ভাবে Synchronize হবে।
+
+নতুন Device-এ একই Authorized Admin Account দিয়ে Login করলে সমস্ত Cloud Data পুনরুদ্ধার করা যাবে।
+
+---
+
+# ২৩. Gmail-Based Cloud Synchronization
+
+এই সফটওয়্যারের অন্যতম গুরুত্বপূর্ণ Feature হলো Cross-Device Data Synchronization।
+
+আমি যে Gmail দিয়ে Admin Registration করব, সেই Account-এর সঙ্গে প্রতিষ্ঠানের Cloud Database যুক্ত থাকবে।
+
+একই Account ব্যবহার করে:
+
+- Android।
+- iOS।
+- Windows।
+- macOS।
+- Web।
+
+যেকোনো Supported Platform থেকে Login করলে একই প্রতিষ্ঠানের তথ্য পাওয়া যাবে।
+
+### Synchronization Requirements
+
+- Real-time অথবা Near Real-time Sync।
+- Offline Data Queue।
+- Automatic Sync।
+- Conflict Resolution।
+- Duplicate Prevention।
+- Secure Cloud Storage।
+- Version Management।
+- Sync Status Indicator।
+- Failed Sync Retry।
+- Device-wise Session Management।
+
+### Important Technical Architecture
+
+Google Sign-In শুধু Authentication-এর জন্য ব্যবহার করতে হবে।
+
+Gmail Account নিজে কোনো Database বা File Storage নয়।
+
+তাই প্রকৃত Cloud Synchronization-এর জন্য Secure Backend, Cloud Database এবং Cloud File Storage তৈরি করতে হবে।
+
+প্রতিটি Institution-এর Data পৃথক Tenant/Workspace হিসেবে সংরক্ষিত থাকবে।
+
+Admin Gmail-এর সঙ্গে সংশ্লিষ্ট Institution ID যুক্ত থাকবে।
+
+একই Admin Account দিয়ে অন্য ডিভাইসে Login করলে Backend থেকে অনুমোদিত Institution Data Load হবে।
+
+অন্য Gmail ব্যবহার করে এই প্রতিষ্ঠানের Admin Data Access করা যাবে না।
+
+---
+
+# ২৪. Recycle Bin – Centralized Recovery System
+
+পুরো সফটওয়্যারে একটি Central Recycle Bin থাকবে।
+
+যেসব তথ্য Delete করা হবে, সেগুলো প্রথমে এখানে যাবে।
+
+যেমন:
+
+- Deleted Students।
+- Deleted Payments।
+- Deleted Attendance।
+- Deleted Results।
+- Deleted Notices।
+- Deleted Documents।
+- Deleted Classes।
+- Deleted Subjects।
+
+Recycle Bin-এ থাকবে:
+
+- Record Name।
+- Record Type।
+- Deleted Date।
+- Deleted By।
+- Restore।
+- Permanent Delete।
+
+Restore করলে সংশ্লিষ্ট তথ্য এবং সম্পর্কিত ডেটা আগের অবস্থায় ফিরিয়ে আনতে হবে।
+
+Financial Record Restore করলে Financial Ledger পুনরায় সঠিকভাবে Recalculate করতে হবে।
+
+Permanent Delete করার আগে Confirmation Dialog প্রদর্শন করতে হবে।
+
+---
+
+# ২৫. Additional Premium Features
+
+আমার উল্লেখ করা ফিচারগুলোর পাশাপাশি নিচের গুরুত্বপূর্ণ ফিচারগুলো যুক্ত করতে হবে।
+
+### A. Student Promotion System
+
+এক শিক্ষাবর্ষ শেষে শিক্ষার্থীদের পরবর্তী শ্রেণিতে Promote করা যাবে।
+
+Bulk Promotion থাকবে।
+
+Promotion-এর সময় পূর্ববর্তী Result, Attendance এবং Fee History সংরক্ষিত থাকবে।
+
+### B. Student Due Management
+
+- Total Due।
+- Class-wise Due।
+- Student-wise Due।
+- Month-wise Due।
+- Due Reminder।
+- Partial Payment।
+- Advance Payment।
+
+### C. Academic Calendar
+
+- Class Routine।
+- Examination Schedule।
+- Holiday Calendar।
+- Important Events।
+- Monthly Academic Plan।
+
+### D. Document Management
+
+প্রতিটি শিক্ষার্থীর গুরুত্বপূর্ণ Document সংরক্ষণ করা যাবে।
+
+Document Preview, Download, Replace এবং Secure Access থাকবে।
+
+### E. Notification Center
+
+সব ধরনের System Notification একটি জায়গায় থাকবে।
+
+### F. Global Smart Search
+
+পুরো Application-এ একটি Global Search থাকবে।
+
+Student, Payment, Result, Notice, Document এবং অন্যান্য তথ্য দ্রুত খুঁজে পাওয়া যাবে।
+
+### G. Activity Log
+
+কে কখন কোন তথ্য তৈরি, পরিবর্তন, Delete বা Restore করেছে তার History থাকবে।
+
+### H. Data Analytics
+
+- Student Growth Chart।
+- Monthly Admission Chart।
+- Monthly Collection Chart।
+- Expense Chart।
+- Attendance Performance।
+- Academic Performance।
+- Due Analysis।
+
+### I. Multi-Session Management
+
+প্রতিটি শিক্ষাবর্ষের তথ্য আলাদাভাবে সংরক্ষণ করা যাবে।
+
+### J. Print Management
+
+সব PDF, PNG, Marksheet, Receipt, Certificate এবং Report সরাসরি Print করা যাবে।
+
+### K. Database Health
+
+- Storage Usage।
+- Database Status।
+- Cloud Sync Status।
+- Backup Status।
+- Last Backup Date।
+- Error Logs।
+
+---
+
+# ২৬. Database Design and Security
+
+Database অবশ্যই Relational এবং Properly Structured হতে হবে।
+
+প্রয়োজন অনুযায়ী নিচের Entity/Table তৈরি করতে হবে:
+
+- Institutions
+- Admin Accounts
+- Authorized Devices
+- Guardians
+- Guardian Student Links
+- Students
+- Student Documents
+- Parent Information
+- Classes
+- Subjects
+- Academic Sessions
+- Admissions
+- Fee Types
+- Fee Transactions
+- Fee Ledgers
+- Income
+- Expenses
+- Financial Ledgers
+- Attendance
+- Biometric Templates
+- QR Tokens
+- Examinations
+- Examination Subjects
+- Marks
+- Results
+- Marksheet Records
+- Notices
+- Notifications
+- Certificates
+- Admit Cards
+- ID Cards
+- Backup Records
+- Audit Logs
+- Recycle Bin
+- Application Settings
+
+### Security Requirements
+
+- Secure Authentication।
+- Role-Based Access Control।
+- Backend Authorization।
+- Database Access Rules।
+- Encryption at Rest।
+- Encryption in Transit।
+- Secure Token Storage।
+- Secure File Access।
+- Sensitive Data Encryption।
+- Biometric Data Protection।
+- Rate Limiting।
+- Input Validation।
+- SQL Injection Protection।
+- File Upload Validation।
+- Unauthorized Access Prevention।
+- Secure Session Management।
+
+কোনো Secret Key, API Key, Service Account Credential অথবা Database Admin Credential Flutter Source Code-এ রাখা যাবে না।
+
+Sensitive Student Data Public URL-এ সংরক্ষণ করা যাবে না।
+
+Guardian যেন অন্য শিক্ষার্থীর তথ্য দেখতে না পারে, Backend Level-এ তা নিশ্চিত করতে হবে।
+
+---
+
+# ২৭. PDF, PNG এবং Document Generation Engine
+
+পুরো সফটওয়্যারের জন্য একটি Central Document Generation Engine তৈরি করতে হবে।
+
+এই Engine ব্যবহার করে নিচের সব ডকুমেন্ট তৈরি হবে:
+
+- Admission Form।
+- Student ID Card।
+- Admit Card।
+- Marksheet।
+- Certificate।
+- Fee Receipt।
+- Fee Report।
+- Attendance Report।
+- Financial Report।
+- Student Profile Report।
+
+### Export Requirements
+
+- PDF।
+- PNG।
+- A4।
+- A5।
+- Custom Size।
+- High Resolution।
+- Print-Ready।
+- Multi-page PDF।
+- Bangla Font Embedding।
+- English Font Support।
+
+ডকুমেন্টে বাংলা Unicode Font সঠিকভাবে Render হতে হবে।
+
+PDF-এ বাংলা যুক্তাক্ষর, কার, ফলা, মাত্রা, বিরামচিহ্ন এবং English Text যেন বিকৃত না হয়।
+
+Document Layout-এর জন্য Reusable Template System তৈরি করতে হবে।
+
+---
+
+# ২৮. Responsive Design Requirements
+
+একই Application বিভিন্ন Screen Size-এ সঠিকভাবে কাজ করতে হবে।
+
+### Mobile
+
+- Bottom Navigation।
+- Compact Dashboard।
+- Touch-friendly Buttons।
+- Responsive Cards।
+- Full-screen Forms।
+
+### Tablet
+
+- Two-column Layout।
+- Expanded Dashboard।
+- Better Data Tables।
+
+### Desktop
+
+- Left Sidebar।
+- Top Navigation।
+- Large Dashboard।
+- Data Table।
+- Keyboard Shortcuts।
+- Mouse Support।
+- Multi-column Form।
+- Print Preview।
+- Resizable Layout।
+
+### Web
+
+- Responsive Web Layout।
+- Secure Login।
+- Browser Compatibility।
+- Download Management।
+- Desktop-like Dashboard।
+
+সব Platform-এ UI একই Design Language অনুসরণ করবে।
+
+---
+
+# ২৯. Performance Optimization
+
+সফটওয়্যারটি অত্যন্ত দ্রুতগতির হতে হবে।
+
+### Performance Requirements
+
+- Fast App Startup।
+- Optimized Database Queries।
+- Lazy Loading।
+- Pagination।
+- Image Compression।
+- Image Caching।
+- Efficient State Management।
+- Minimal Unnecessary Rebuild।
+- Background Synchronization।
+- Efficient PDF Generation।
+- Smooth Scrolling।
+- Optimized Animation।
+- Memory Management।
+- Offline-first Architecture।
+
+অপ্রয়োজনীয় Animation বা ভারী Background Processing দিয়ে Device Slow করা যাবে না।
+
+কম ক্ষমতাসম্পন্ন Android Device-এও অ্যাপ্লিকেশন ব্যবহারযোগ্য হতে হবে।
+
+---
+
+# ৩০. Project Structure
+
+প্রজেক্টের Folder Structure অবশ্যই Professional এবং Modular হতে হবে।
+
+উদাহরণ:
+
+lib/
+- core/
+  - constants/
+  - theme/
+  - localization/
+  - routing/
+  - security/
+  - network/
+  - database/
+  - services/
+  - utilities/
+  - widgets/
+
+- features/
+  - authentication/
+  - institution/
+  - dashboard/
+  - admission/
+  - students/
+  - guardians/
+  - fees/
+  - finance/
+  - attendance/
+  - biometric/
+  - examinations/
+  - results/
+  - notices/
+  - documents/
+  - notifications/
+  - settings/
+  - backup/
+  - recycle_bin/
+
+- shared/
+  - models/
+  - repositories/
+  - components/
+
+- app.dart
+- main.dart
+
+প্রতিটি Feature-এর মধ্যে প্রয়োজন অনুযায়ী:
+
+- data/
+- domain/
+- presentation/
+
+আলাদা রাখতে হবে।
+
+Backend Code এবং Database Configuration-ও আলাদা ও সুসংগঠিত রাখতে হবে।
+
+---
+
+# ৩১. Development Workflow – অত্যন্ত গুরুত্বপূর্ণ
+
+একবারে অসম্পূর্ণ বিশাল কোড তৈরি করে থেমে যাওয়া যাবে না।
+
+সম্পূর্ণ প্রকল্পটি ধাপে ধাপে তৈরি করতে হবে।
+
+### Phase 1: Project Foundation
+
+- Flutter Project Initialization।
+- Platform Configuration।
+- Architecture।
+- Dependency Management।
+- Theme System।
+- Localization।
+- Routing।
+- Database Foundation।
+- Backend Foundation।
+
+### Phase 2: Authentication and Institution Setup
+
+- Admin Gmail Login।
+- Role Management।
+- Device Authorization।
+- Institution Setup।
+- Academic Configuration।
+
+### Phase 3: Dashboard and Student Management
+
+- Dashboard।
+- Admission।
+- OCR।
+- Student List।
+- Student Profile।
+- Student Documents।
+- Student Editing।
+- Recycle Bin।
+
+### Phase 4: Financial Management
+
+- Fee Collection।
+- Fee Report।
+- Payment Receipt।
+- Income।
+- Expense।
+- Ledger।
+- Financial Dashboard।
+
+### Phase 5: Attendance System
+
+- Manual Attendance।
+- QR Attendance।
+- Face Enrollment।
+- Biometric Attendance।
+- Attendance Reports।
+
+### Phase 6: Examination System
+
+- Examination Setup।
+- Marks Input।
+- Grade Calculation।
+- Result Reports।
+- Marksheet Generation।
+- Admit Card।
+- Certificate।
+
+### Phase 7: Guardian Panel
+
+- Guardian Login Request।
+- Admin Approval।
+- Guardian Dashboard।
+- Student Profile।
+- Online Payment।
+- Download Center।
+- Notifications।
+
+### Phase 8: Cloud and Backup
+
+- Cloud Database।
+- Cloud File Storage।
+- Real-time Sync।
+- Offline Sync।
+- Export Backup।
+- Import Backup।
+- Data Recovery।
+
+### Phase 9: Final Polish
+
+- UI Refinement।
+- Animation।
+- Performance Optimization।
+- Security Testing।
+- Database Testing।
+- Cross-Platform Testing।
+- PDF/PNG Testing।
+- Build Configuration।
+
+প্রতিটি Phase সম্পন্ন হওয়ার পর Testing করতে হবে।
+
+একটি Phase সম্পন্ন না করে পরবর্তী Phase-এ যাওয়া যাবে না, যদি পূর্ববর্তী Phase-এর মৌলিক কার্যকারিতা ভেঙে থাকে।
+
+---
+
+# ৩২. Testing and Quality Assurance
+
+প্রকল্পটি সম্পূর্ণ হওয়ার আগে নিচের Test সম্পন্ন করতে হবে।
+
+### Functional Testing
+
+প্রতিটি Button, Form, Search, Filter, Save, Edit, Delete, Restore এবং Export পরীক্ষা করতে হবে।
+
+### Financial Testing
+
+- Payment Accuracy।
+- Partial Payment।
+- Advance Payment।
+- Due Calculation।
+- Refund।
+- Edit Transaction।
+- Restore Transaction।
+- Duplicate Transaction Prevention।
+
+### Security Testing
+
+- Admin Email Restriction।
+- Guardian Permission।
+- Unauthorized Access।
+- Device Authorization।
+- Sensitive Data Protection।
+
+### Platform Testing
+
+- Android।
+- iOS।
+- Windows।
+- macOS।
+- Web।
+
+### Document Testing
+
+- Bangla PDF।
+- English PDF।
+- PNG।
+- A4 Printing।
+- Multi-page Report।
+- Signature Area।
+- Font Rendering।
+
+### Performance Testing
+
+- Large Student Database।
+- Search Performance।
+- Scrolling।
+- Offline Operation।
+- Cloud Synchronization।
+- Application Startup।
+
+কোনো Critical Bug থাকলে Final Build দেওয়া যাবে না।
+
+---
+
+# ৩৩. Final Delivery Requirements
+
+প্রকল্প সম্পন্ন হলে আমাকে নিচের জিনিসগুলো দিতে হবে:
+
+১. সম্পূর্ণ Flutter Source Code।
+
+২. Android Build Configuration।
+
+৩. iOS Build Configuration।
+
+৪. Windows Desktop Build Configuration।
+
+৫. macOS Build Configuration।
+
+৬. Web Build Configuration।
+
+৭. Backend Source Code।
+
+৮. Database Schema।
+
+৯. Database Security Rules।
+
+১০. API Documentation।
+
+১১. Environment Configuration Example।
+
+১২. Dependency List।
+
+১৩. Installation Guide।
+
+১৪. Build Guide।
+
+১৫. Backup and Restore Guide।
+
+১৬. Admin Login Setup Guide।
+
+১৭. Guardian Login Guide।
+
+১৮. Cloud Deployment Guide।
+
+১৯. Testing Report।
+
+২০. ভবিষ্যৎ আপডেটের জন্য Development Documentation।
+
+সব Build Configuration বাস্তবে যাচাই করতে হবে।
+
+যে Platform-এর Build Environment উপলব্ধ নেই, তার জন্য সঠিক Configuration ও Build Instructions দিতে হবে। Build পরীক্ষা না করে সফল হয়েছে বলে দাবি করা যাবে না।
+
+---
+
+# ৩৪. Reference Images – Mandatory Design Instructions
+
+আমি Google AI Studio-তে নিচের Reference Images Upload করব।
+
+১. মাদরাসার Logo।
+
+২. শ্রেণির নাম ও Subject-এর তালিকা।
+
+৩. Admission Form Design।
+
+৪. Student ID Card Design।
+
+৫. Admit Card Design।
+
+৬. Marksheet Design।
+
+৭. Certificate Design।
+
+৮. Fee Receipt Design।
+
+এই ছবিগুলোকে অত্যন্ত গুরুত্বের সঙ্গে বিশ্লেষণ করতে হবে।
+
+প্রতিটি ছবির:
+
+- Layout।
+- Color।
+- Typography।
+- Border।
+- Spacing।
+- Table।
+- Image Position।
+- Header।
+- Footer।
+- Signature।
+- Logo Position।
+
+বিশ্লেষণ করে Flutter-এর মধ্যে বাস্তব Document Template তৈরি করতে হবে।
+
+শুধু ছবির মতো দেখতে একটি Screenshot তৈরি করা যাবে না।
+
+প্রতিটি ডকুমেন্টে Database থেকে Dynamic Data বসবে।
+
+শিক্ষার্থীর তথ্য পরিবর্তন করলে সংশ্লিষ্ট ডকুমেন্টেও নতুন তথ্য প্রতিফলিত হবে।
+
+বিশেষভাবে Admission Form, ID Card, Admit Card, Marksheet, Certificate এবং Fee Receipt-এর ডিজাইন আমার দেওয়া Reference Image-এর সঙ্গে যথাসম্ভব হুবহু মিলতে হবে।
+
+কোনো Reference Image না পেলে নিজের মতো করে চূড়ান্ত ডিজাইন অনুমান না করে সংশ্লিষ্ট Image চেয়ে নিতে হবে।
+
+---
+
+# ৩৫. সর্বশেষ এবং সবচেয়ে গুরুত্বপূর্ণ নির্দেশনা
+
+আমি চাই না আপনি একটি সাধারণ Demo Application তৈরি করুন।
+
+আমি চাই একটি সম্পূর্ণ কার্যকরী, বাস্তব জীবনে ব্যবহারযোগ্য, নিরাপদ এবং Professional Cross-Platform Madrasa ERP System।
+
+আমার দেওয়া কোনো Feature বাদ দেওয়া যাবে না।
+
+প্রতিটি Feature-এর UI, Backend, Database, Validation, Error Handling এবং বাস্তব কার্যকারিতা থাকতে হবে।
+
+বিশেষভাবে:
+
+- Admin Panel এবং Guardian Panel আলাদা Permission-এ কাজ করবে।
+- Admin Gmail Allowlist Backend দ্বারা যাচাই হবে।
+- একই Account দিয়ে সব Platform-এ একই Data পাওয়া যাবে।
+- Student Data এবং Biometric Data নিরাপদ থাকবে।
+- Financial হিসাব নির্ভুল হবে।
+- Attendance বাস্তব প্রযুক্তির মাধ্যমে কাজ করবে।
+- PDF ও PNG ডকুমেন্ট Print-Ready হবে।
+- বাংলা ও ইংরেজি সম্পূর্ণ Localization থাকবে।
+- Offline এবং Online উভয় ব্যবস্থায় কাজ করবে।
+- Recycle Bin এবং Backup System নির্ভরযোগ্য হবে।
+- ভবিষ্যতে Windows, macOS, iOS, Android ও Web-এ একই Backend ব্যবহার করা যাবে।
+
+### AI Development Behavior
+
+কাজ শুরু করার আগে সম্পূর্ণ Requirements বিশ্লেষণ করে একটি Technical Implementation Plan তৈরি করুন।
+
+প্রথমে Project Architecture, Database Schema, Backend Architecture, Authentication Flow এবং UI Design System নির্ধারণ করুন।
+
+এরপর Phase অনুযায়ী বাস্তব Implementation শুরু করুন।
+
+যদি কোনো Feature-এর জন্য API Key, OAuth Configuration, Firebase/Cloud Configuration, Face Recognition SDK, OCR Engine অথবা Payment Gateway Credentials প্রয়োজন হয়, তাহলে সেগুলোর তালিকা আমাকে জানান এবং কোথায় কীভাবে যুক্ত করতে হবে তা বুঝিয়ে দিন।
+
+কোনো Credential নিজে থেকে বানিয়ে ব্যবহার করবেন না।
+
+কোনো অসম্পূর্ণ Feature-কে Completed বলে দেখাবেন না।
+
+প্রতিটি Feature-এর জন্য বাস্তব Integration অথবা পরিষ্কারভাবে চিহ্নিত Pending Configuration রাখতে হবে।
+
+কোড তৈরি করার সময় প্রতিটি File-এর সম্পূর্ণ এবং সামঞ্জস্যপূর্ণ Code দিতে হবে।
+
+একটি File তৈরি করার পর তার Import, Dependencies এবং সংশ্লিষ্ট অন্যান্য File-এর সঙ্গে Compatibility যাচাই করতে হবে।
+
+আগের কার্যকরী Feature নষ্ট করে নতুন Feature তৈরি করা যাবে না।
+
+প্রতিটি ধাপে Project Build এবং Test করতে হবে।
+
+### My Final Goal
+
+আমি এমন একটি Premium Madrasa Management ERP System তৈরি করতে চাই, যেটি বর্তমানে আমার প্রতিষ্ঠানে ব্যবহার করতে পারব এবং ভবিষ্যতে বড় শিক্ষাপ্রতিষ্ঠানেও ব্যবহারযোগ্য হবে।
+
+সফটওয়্যারটি দেখতে হবে আন্তর্জাতিক মানের Premium Education ERP-এর মতো।
+
+ব্যবহার করতে হবে সহজ, দ্রুত, নিরাপদ এবং নির্ভরযোগ্য।
+
+**একটি Flutter Codebase, একটি Centralized Backend, একটি Secure Cloud Database এবং পাঁচটি Platform—Android, iOS, Windows, macOS ও Web।**
+
+আমার সমস্ত Requirements অক্ষুণ্ণ রেখে সর্বোচ্চ Professional Quality-তে প্রকল্পটি বাস্তবায়ন করুন।
+
+এখন প্রথমে সম্পূর্ণ Technical Blueprint, Database Schema, System Architecture এবং Development Roadmap তৈরি করুন। তারপর Phase 1 থেকে বাস্তব Coding শুরু করুন।

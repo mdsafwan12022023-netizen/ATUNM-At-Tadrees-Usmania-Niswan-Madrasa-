@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --erp-primary: #0f766e;
+  --erp-secondary: #0369a1;
+  --erp-bg: #f8fafc;
+  --erp-surface: #ffffff;
+  --erp-font-scale: 1;
+  --erp-font-family: 'Hind Siliguri', 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+}
+
+/* Dynamically map teal & sky accent palettes to the selected primary & secondary theme colors */
+@layer base {
+  :root,
+  .dark {
+    --color-teal-50: color-mix(in srgb, var(--erp-primary) 7%, #ffffff);
+    --color-teal-100: color-mix(in srgb, var(--erp-primary) 14%, #ffffff);
+    --color-teal-200: color-mix(in srgb, var(--erp-primary) 28%, #ffffff);
+    --color-teal-300: color-mix(in srgb, var(--erp-primary) 46%, #ffffff);
+    --color-teal-400: color-mix(in srgb, var(--erp-primary) 68%, #ffffff);
+    --color-teal-500: color-mix(in srgb, var(--erp-primary) 86%, #ffffff);
+    --color-teal-600: var(--erp-primary);
+    --color-teal-700: var(--erp-primary);
+    --color-teal-800: color-mix(in srgb, var(--erp-primary) 85%, #000000);
+    --color-teal-900: color-mix(in srgb, var(--erp-primary) 70%, #000000);
+    --color-teal-950: color-mix(in srgb, var(--erp-primary) 42%, #000000);
+
+    --color-sky-50: color-mix(in srgb, var(--erp-secondary) 7%, #ffffff);
+    --color-sky-100: color-mix(in srgb, var(--erp-secondary) 14%, #ffffff);
+    --color-sky-200: color-mix(in srgb, var(--erp-secondary) 28%, #ffffff);
+    --color-sky-300: color-mix(in srgb, var(--erp-secondary) 46%, #ffffff);
+    --color-sky-400: color-mix(in srgb, var(--erp-secondary) 68%, #ffffff);
+    --color-sky-500: color-mix(in srgb, var(--erp-secondary) 86%, #ffffff);
+    --color-sky-600: var(--erp-secondary);
+    --color-sky-700: var(--erp-secondary);
+    --color-sky-800: color-mix(in srgb, var(--erp-secondary) 85%, #000000);
+    --color-sky-900: color-mix(in srgb, var(--erp-secondary) 70%, #000000);
+    --color-sky-950: color-mix(in srgb, var(--erp-secondary) 42%, #000000);
+  }
+}
+
+.dark {
+  --erp-bg: #0b1120;
+  --erp-surface: #111827;
+}
+
+html {
+  font-size: calc(16px * var(--erp-font-scale));
+  font-family: var(--erp-font-family);
+}
+
+body {
+  background: var(--erp-bg);
+  background-attachment: fixed;
+  color: #0f172a;
+  font-family: var(--erp-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  color: #f1f5f9;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dark .glass-surface {
+  background: rgba(17, 24, 39, 0.86);
+}
+
+/* Tasteful mouse-hover theme tint & lift animation across cards and interactive boxes */
+.erp-hover-card {
+  position: relative;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.erp-hover-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--erp-primary) 50%, transparent);
+  box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--erp-primary) 42%, transparent);
+  background: color-mix(in srgb, var(--erp-primary) 4%, #ffffff);
+}
+
+.dark .erp-hover-card:hover {
+  background: color-mix(in srgb, var(--erp-primary) 12%, #111827);
+  border-color: color-mix(in srgb, var(--erp-primary) 65%, transparent);
+}
+
+.erp-hover-btn {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.erp-hover-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--erp-primary) 55%, transparent);
+}
+
+.erp-hover-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body.qr-printing-active #root {
+    display: none !important;
+  }
+  body.erp-printing-active > *:not(#erp-print-portal) {
+    display: none !important;
+  }
+  body.erp-printing-active #erp-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .print-only-root {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .omr-print-reset {
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@keyframes ocr-scan-beam {
+  0% {
+    top: 4%;
+    opacity: 0.9;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.9;
+  }
+}
+
+.ocr-scan-beam {
+  animation: ocr-scan-beam 2.1s ease-in-out infinite;
+}
+
+/* Visual Document Click-to-Edit Studio Highlights (screen-only, auto-stripped on export/print) */
+.erp-ve-editing .doc-page :not(svg):not(path):not(rect):not(circle):not(ellipse):not(defs):not(pattern):not(g):not([data-no-edit='true']):not(.ve-editor-chrome):hover {
+  outline: 1.5px dashed rgba(13, 148, 136, 0.75);
+  outline-offset: 2px;
+  cursor: pointer;
+}
+
+.erp-ve-editing [data-ve-selected='true'] {
+  outline: 2px solid #0d9488 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.16);
+}
+
+.erp-ve-editing [contenteditable='true']:focus {
+  outline: 2px solid #d97706 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+  cursor: text;
+}
+
+@media print {
+  .erp-ve-editing [data-ve-selected='true'],
+  .erp-ve-editing [contenteditable='true']:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+

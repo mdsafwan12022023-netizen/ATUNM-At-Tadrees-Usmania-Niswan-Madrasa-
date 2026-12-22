@@ -1,0 +1,6 @@
+{
+  "name": "At-Tadrees Usmania Niswan Madrasa ERP",
+  "description": "Complete Education ERP & Management System for At-Tadrees Usmania Niswan Madrasa with Student Admission, OCR, Biometric & QR Attendance, Fee & Financial Accounting, Exams & Results, Documents, and Guardian Portal.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
